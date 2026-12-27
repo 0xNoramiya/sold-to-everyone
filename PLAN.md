@@ -35,9 +35,15 @@ No instruction hands the creator role to anyone else. The program has no admin k
 
 ## Things that need a yes from the owner
 
+Given on 27 December 2026:
+
 - Funding the devnet deployer. The faucet wants a browser login.
-- Permanent Arweave uploads. See below.
-- Pushing a repo, making one public, or putting the site on a public URL.
+- Permanent Arweave uploads, for Lot 001 and for what visitors sell. See below.
+- Pushing this repo to a public place, and putting the site on a public URL.
+
+Still open:
+
+- Opening Lot 001.
 - Revoking the upgrade authority. It cannot be undone.
 - Making the website's repo public after Lot 001 sells.
 
@@ -48,6 +54,9 @@ No instruction hands the creator role to anyone else. The program has no admin k
 - **Three previews do not always fit in a transaction.** They do up to 256 pieces. Above that the proofs are one step longer, so the client sends two at a time.
 - **Turbo's sandbox is not storage.** It deletes uploads after about three days and never posts them to Arweave. Lot 001 has to stay readable until it sells and after, so its ciphertext needs the permanent network. That is free at this size, but it is a public upload nobody can delete.
 - **Solana's build tool makes programs that cannot be deployed.** `cargo-build-sbf` 4.1.2 still builds bytecode version 0 by default. Devnet and mainnet only accept version 3 for new programs. A local validator and LiteSVM run version 0 without a word. We found out by deploying to a local chain first. Everything is now built and tested as version 3.
+- **The public devnet RPC is stricter than its docs.** It allows ten `getSignatureStatuses` in ten seconds and never answers `getTokenLargestAccounts`. Our first sale on devnet went void because of it. The client now keeps under the limits and waits when told to. The website's server has an RPC of its own.
+- **The small store is Postgres, not a key-value store.** The one we wanted has no free plan for this account. The website only needs it for limits and the practice queue, so two small tables do.
+- **A new file reaches Arweave's gateways at different speeds.** Turbo's own has it at once, the others take minutes. The sealer asks Turbo's first.
 - **Meteora rounds the last bid up.** The curve can end one lamport over the reserve.
 - **Our error codes start at 7000.** Meteora's start at 6000. A test that expects "not published" must not pass because Meteora said something else with the same number.
 

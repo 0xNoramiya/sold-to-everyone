@@ -4,7 +4,7 @@ What is on devnet, with links, and what is not. A line without a link has not ha
 
 ## Status
 
-The program is on devnet, and the chain holds exactly the build whose hash is below. [Deployed on 27 December 2026](https://explorer.solana.com/tx/24gwWxGSSozq3MvaQM8MM457TC1ED4Uda4S8gNazte8ANsSLvAXzqSSTJZgDUeB3Pt1fzRor2q9xRovVaVASMxZu?cluster=devnet). One sale has run from start to finish. One default is waiting for its hour of grace. Lot 001 is not open yet. The upgrade authority is not revoked yet, so until then the deployer can still change the program.
+The program is on devnet, and the chain holds exactly the build whose hash is below. [Deployed on 27 December 2026](https://explorer.solana.com/tx/24gwWxGSSozq3MvaQM8MM457TC1ED4Uda4S8gNazte8ANsSLvAXzqSSTJZgDUeB3Pt1fzRor2q9xRovVaVASMxZu?cluster=devnet). One sale has run from start to finish. One default is waiting for its hour of grace. The website is at https://sold-to-everyone.vercel.app. Lot 001 is not open yet. The upgrade authority is not revoked yet, so until then the deployer can still change the program.
 
 ## What has to be funded
 
@@ -116,9 +116,28 @@ Lot [8cLWRNNKZKgLbfJ4tM2v3X3uZytHHwsvVqoedpGQK3Pt](https://explorer.solana.com/a
 | fund the wallets | Done | [2gbFxZpt](https://explorer.solana.com/tx/2gbFxZptadMmFgZxqCrv2aiLWJxziu3hFdteG19XY2cF3necQvm3zafk8GFNtg4XNceNowuTQVHsFVkn2QqnyMG5?cluster=devnet) |
 | draw | Done | [26RNaBhJ](https://explorer.solana.com/tx/26RNaBhJ2UrAdZbAJ1rEegf9b2zzzKHMjdRLVaDW7KVnPv2Xhq7LsbLk5qEsKgk3fb3vtoVF5XN7mMPLgcFbEJC6?cluster=devnet) |
 
+## The website
+
+It is at https://sold-to-everyone.vercel.app and runs on devnet. Its own source is Lot 001, so it stays closed until that sells.
+
+One lot went through it from start to finish, in a browser: [715kfF7zb7dguyesoexk2ZTjEAwjQ337VdXDJZG1sYc7](https://explorer.solana.com/address/715kfF7zb7dguyesoexk2ZTjEAwjQ337VdXDJZG1sYc7?cluster=devnet). It is a test text of ours, and we were the only bidder. The browser locked it, put it into permanent storage, opened the lot, and later published the key. This one can be checked for as long as devnet and Arweave last, without the website:
+
+```sh
+s2e verify 715kfF7zb7dguyesoexk2ZTjEAwjQ337VdXDJZG1sYc7 --out ./copy
+```
+
+| Step | Transaction |
+| --- | --- |
+| commit | [21xJH6w3](https://explorer.solana.com/tx/21xJH6w3kngg1SCWYSyVhcTH9st8kKvEYsUSLZGjgdt8cPniikgB7WQW5wXXDNRwEqLWXDQxjmXWLy5TBsyxMKQv?cluster=devnet) |
+| draw | [4KYFGmgt](https://explorer.solana.com/tx/4KYFGmgtTyBHYGNMReEfJFGuvC4TLhLomZMgkrvkBqg2iSjmLaD9tzc5epACeHx55SScCviPcXEoyqwynPU27R8r?cluster=devnet) |
+| open bidding | [2sCiPyFb](https://explorer.solana.com/tx/2sCiPyFbNcA1VEQACh4a2KXkwpYthKxmtSgZjeAUNZVLqQRpsMhPQWsVuBUwuBCdeGzUqUAvgFVVNk3vtmpjarZv?cluster=devnet) |
+| publish the key and pay the creator | [2H8zPrGv](https://explorer.solana.com/tx/2H8zPrGvx4VcZd4LUAiG7iTLycUKMDmuzuEAFWnZLQto5sUXMAizzsGoCRBry3kEe1P2xUUC49eowVCmjDnrGJcp?cluster=devnet) |
+
+The replay on the site is a practice lot that we played ourselves, with four paddles: [7xoDC1M3ewfMMX2XtSCBLWE4JSA9GHuv4HgyzQKJsPaX](https://explorer.solana.com/address/7xoDC1M3ewfMMX2XtSCBLWE4JSA9GHuv4HgyzQKJsPaX?cluster=devnet). The site says so while it plays.
+
 ## Posts
 
-Drafts. The owner of the project posts them. Links in angle brackets are filled in after the deploy.
+Drafts. The owner of the project posts them.
 
 ### Challenge 4, with the video
 
@@ -136,9 +155,9 @@ Drafts. The owner of the project posts them. Links in angle brackets are filled 
 
 > Shipped: Sold to Everyone. Things are sold here once, to everyone.
 >
-> A small program holds the creator's seat in a Meteora curve. It pays out when the key is public, and not before. Here it is saying no: <transaction>
+> A small program holds the creator's seat in a Meteora curve. It pays out when the key is public, and not before. Here it is saying no: https://explorer.solana.com/tx/5sTNbDgppWahormhjDcgKhQHc5dHUUExyfnQSrNn9xLS1xDxFXH6XpkVuzoew4oupE6hufdq2NDqcbYzH4QKa9oP?cluster=devnet
 >
-> You can finish a practice lot on your phone, without a wallet: <site>
+> You can finish a practice lot on your phone, without a wallet: https://sold-to-everyone.vercel.app
 >
 > Lot 001 is the source code of the website you bid on. It is locked. 100 in test money lets it out.
 >

@@ -6,7 +6,7 @@ A creator locks up a finished work and names a reserve. People bid by buying the
 
 This has been done before, with people in the middle. In 2002 supporters raised EUR 100,000 in seven weeks to buy Blender's source code from its investors and release it. In 1998 John Kelsey and Bruce Schneier described the idea as the Street Performer Protocol. It needed somebody to hold the escrow. Here a curve and a small program hold it.
 
-**It runs on devnet with test money. Nobody independent has audited it.** Read [SECURITY.md](SECURITY.md) before you trust it with anything. Until Lot 001 opens, the deployer can still replace the program. After that nobody can. [LAUNCH.md](LAUNCH.md) says where that stands.
+**It runs on devnet with test money, at https://sold-to-everyone.vercel.app. Nobody independent has audited it.** Read [SECURITY.md](SECURITY.md) before you trust it with anything. Until Lot 001 opens, the deployer can still replace the program. After that nobody can. [LAUNCH.md](LAUNCH.md) says where that stands.
 
 ## The escrow
 
