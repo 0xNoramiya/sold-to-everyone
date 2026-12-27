@@ -30,8 +30,8 @@ No instruction hands the creator role to anyone else. The program has no admin k
 8. [x] Website: the room, lot page, practice lot, consign, verify, how it works.
 9. [x] Browser tests on a local validator: phone, desktop, Firefox, and WebKit as an iPhone.
 10. [x] Devnet: deploy, one sale, one default with refunds.
-11. [ ] Lot 001: secret scan, licence check, seal, open.
-12. [ ] Video and post drafts.
+11. [ ] Lot 001: secret scan, licence check and seal are done, at the commit that is live. It is not open. The owner wants to wait.
+12. [x] Video and post drafts.
 
 ## Things that need a yes from the owner
 
@@ -40,10 +40,10 @@ Given on 27 December 2026:
 - Funding the devnet deployer. The faucet wants a browser login.
 - Permanent Arweave uploads, for Lot 001 and for what visitors sell. See below.
 - Pushing this repo to a public place, and putting the site on a public URL.
-- Opening Lot 001.
 
 Still open:
 
+- Opening Lot 001. The answer on 27 December 2026 was to wait.
 - Revoking the upgrade authority. It cannot be undone. Asked on 27 December 2026, and the answer was to keep it for now.
 - Making the website's repo public after Lot 001 sells.
 

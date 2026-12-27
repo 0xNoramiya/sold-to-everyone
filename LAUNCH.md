@@ -125,7 +125,7 @@ Lot [8cLWRNNKZKgLbfJ4tM2v3X3uZytHHwsvVqoedpGQK3Pt](https://explorer.solana.com/a
 
 ## The website
 
-It is at https://sold-to-everyone.vercel.app and runs on devnet. Its own source is Lot 001, so it stays closed until that sells.
+It is at https://sold-to-everyone.vercel.app and runs on devnet. Its own source is Lot 001, so it stays closed until that sells. Lot 001 is sealed at the version that is live, and it is not open for bids yet.
 
 One lot went through it from start to finish, in a browser: [715kfF7zb7dguyesoexk2ZTjEAwjQ337VdXDJZG1sYc7](https://explorer.solana.com/address/715kfF7zb7dguyesoexk2ZTjEAwjQ337VdXDJZG1sYc7?cluster=devnet). It is a test text of ours, and we were the only bidder. The browser locked it, put it into permanent storage, opened the lot, and later published the key. This one can be checked for as long as devnet and Arweave last, without the website:
 
@@ -159,6 +159,8 @@ Drafts. The owner of the project posts them.
 > Devnet, test money, not audited. @MeteoraEco #Shipmas
 
 ### Challenge 5
+
+Post this one after Lot 001 is open. Before that its fourth paragraph is not true.
 
 > Shipped: Sold to Everyone. Things are sold here once, to everyone.
 >
