@@ -26,7 +26,7 @@ echo "Commit  $(git rev-parse HEAD)"
 echo "Build   $build"
 echo "Program $id"
 echo "Hash    $built"
-echo "Size    $(stat -c %s "$so") bytes, $(solana rent "$(($(stat -c %s "$so") + 45))" -u "$rpc" | tail -1)"
+echo "Size    $(stat -c %s "$so") bytes, $(solana rent "$(($(stat -c %s "$so") + 45))" -u "$rpc" | grep -i minimum)"
 echo "Balance $(solana balance -u "$rpc" -k "$deployer")"
 
 solana program deploy "$so" --program-id "$program" -u "$rpc" -k "$deployer" --upgrade-authority "$deployer" --commitment finalized
