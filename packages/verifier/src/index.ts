@@ -22,6 +22,8 @@ import {
     equalBytes,
     fetchHttp,
     hashManifest,
+    isCommitFacts,
+    matchesCommit,
     matchesKeyRoot,
     PREVIEWS,
     unpack,
@@ -34,7 +36,7 @@ import {
 import { getAddressEncoder, type Address, type Rpc, type SolanaRpcApi } from '@solana/kit'
 
 export type Check = {
-    id: 'lot' | 'pool' | 'manifest' | 'numbers' | 'storage' | 'previews' | 'key' | 'files' | 'program'
+    id: 'lot' | 'pool' | 'manifest' | 'numbers' | 'storage' | 'previews' | 'key' | 'files' | 'commit' | 'program'
     /** `null` means there is nothing to check yet. That is not a failure. */
     ok: boolean | null
     title: string
@@ -171,6 +173,10 @@ export async function verifyLot({ rpc, lot: address, fetchUri = fetchHttp, manif
             const listed = files.length === manifest.files.length && files.every(({ path, data }, i) => manifest.files[i]!.path === path && manifest.files[i]!.size === data.length)
             say('files', listed, 'The work is what was promised', listed ? `${files.length} ${files.length === 1 ? 'file' : 'files'}, ${manifest.streamBytes.toLocaleString('en')} bytes, all as listed.` : 'The files inside are not the ones in the manifest.')
             report.files = files
+            if (isCommitFacts(manifest.facts)) {
+                const same = matchesCommit(files, manifest.facts)
+                say('commit', same, 'It is the commit it says it is', same ? `The files hash to git commit ${manifest.facts.commit}.` : `The files are not git commit ${manifest.facts.commit}.`)
+            }
         } catch (error) {
             say('files', false, 'The work is what was promised', `It does not decrypt: ${words(error)}`)
         }

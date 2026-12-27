@@ -1,12 +1,12 @@
 import { execFileSync } from 'node:child_process'
 import { chmodSync, mkdirSync, mkdtempSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { folderStorage, loadMasterKey, readCommit, readFolder, saveMasterKey } from '@sold-to-everyone/sealer/node'
 import {
     buildTree, bytesToHex, checkPath, choosePieces, cipherRoot, decodeManifest, decryptPiece, describePiece, downloadPieces,
-    draw, encodeManifest, hashManifest, layout, matchesKeyRoot, MAX_PART, MAX_STREAM, MIN_STREAM, newMasterKey, pack, PIECE_SIZES,
+    draw, encodeManifest, hashManifest, layout, matchesCommit, matchesKeyRoot, MAX_PART, MAX_STREAM, MIN_STREAM, newMasterKey, pack, PIECE_SIZES,
     pcmToWav, pieceKey, previewProof, rgbToTiff, rootOf, seal, sliceToText, split, unpack, unseal, uploadPieces, verifyProof,
     type Manifest, type WorkFile,
 } from './helpers/sealer.js'
@@ -259,5 +259,34 @@ describe('the master key', () => {
         expect(hash).toHaveLength(40)
         expect(files.map(({ path, data }) => [path, new TextDecoder().decode(data)])).toEqual([['code.ts', 'export {}\n']])
         expect(readFolder(repo).map(({ path }) => path).sort()).toEqual(['.env', 'code.ts'])
+    })
+
+    test('released files prove which commit they are, without git', () => {
+        const repo = temporary()
+        const git = (...args: string[]) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args])
+        git('init', '-q')
+        // Names that sort differently as files and as folders, and one that is not ASCII.
+        for (const path of ['a/z', 'a.b', 'a-b', 'a0', 'ab/c/d', 'ab/c.d', 'é/ü', 'empty', 'run.sh', 'Z']) {
+            mkdirSync(dirname(join(repo, path)), { recursive: true })
+            writeFileSync(join(repo, path), path === 'empty' ? '' : `${path}\n`)
+        }
+        chmodSync(join(repo, 'run.sh'), 0o755)
+        git('add', '.')
+        git('commit', '-qm', 'one')
+        git('commit', '-qm', 'two, with a parent', '--allow-empty')
+        const { hash, files, facts } = readCommit(repo, 'HEAD')
+        expect(facts).toMatchObject({ commit: hash, 'runnable files': 'run.sh' })
+        // The order in which files were packed does not matter.
+        const released = unpack(pack(files).stream)
+        expect(matchesCommit(released, facts)).toBe(true)
+
+        const other = (change: (list: WorkFile[]) => WorkFile[]) => matchesCommit(change(released.map((file) => ({ ...file }))), facts)
+        expect(other((list) => list.slice(1))).toBe(false)
+        expect(other((list) => [...list, { path: 'extra', data: new Uint8Array(1) }])).toBe(false)
+        expect(other((list) => list.map((file, i) => (i ? file : { ...file, data: new Uint8Array([1]) })))).toBe(false)
+        expect(other((list) => list.map((file, i) => (i ? file : { ...file, path: `${file.path}x` })))).toBe(false)
+        expect(matchesCommit(released, { ...facts, 'runnable files': '' })).toBe(false)
+        expect(matchesCommit(released, { ...facts, commit: hash.replace(/^./, (digit) => (digit === '0' ? '1' : '0')) })).toBe(false)
+        expect(matchesCommit(released, { ...facts, 'commit text': `${facts['commit text']} ` })).toBe(false)
     })
 })

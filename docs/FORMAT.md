@@ -63,6 +63,8 @@ Public JSON, stored next to the pieces. The chain holds its sha256. It is writte
 | `parts` | Where the encrypted pieces are: `first`, `count`, `uri`, `sha256` |
 | `name`, `symbol` | The coin's name, so the manifest doubles as token metadata |
 
+When a git commit was sealed, `facts` has three entries: `commit` is its hash, `commit text` is the text that hashes to it, and `runnable files` lists the files with the executable bit. With those, the released files alone prove which commit they are. The verifier rebuilds git's tree hash from them and compares.
+
 Once bidding is open, the coin's Metaplex metadata points at the manifest. That metadata cannot be changed.
 
 A `uri` is `ar://<id>` for Arweave or a plain `https://` address. The hash decides whether the bytes are right, so it does not matter who serves them.

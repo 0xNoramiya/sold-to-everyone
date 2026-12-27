@@ -5,6 +5,7 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, realpathSync, statSync,
 import { readdirSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { bytesToHex, hexToBytes, type Bytes } from './bytes.js'
+import { matchesCommit, type CommitFacts } from './commit.js'
 import { pcmToWav, rgbToTiff } from './media.js'
 import type { Manifest } from './manifest.js'
 import type { WorkFile } from './pack.js'
@@ -22,9 +23,10 @@ export function readFolder(root: string): SourceFile[] {
 }
 
 /** Only files that git tracks at one commit. Untracked secrets cannot slip in. */
-export function readCommit(repo: string, commit: string): { hash: string; files: SourceFile[] } {
+export function readCommit(repo: string, commit: string): { hash: string; files: SourceFile[]; facts: CommitFacts } {
     const git = (...args: string[]) => execFileSync('git', ['-C', repo, ...args], { maxBuffer: 1 << 30 })
     const hash = git('rev-parse', '--verify', `${commit}^{commit}`).toString().trim()
+    const runnable: string[] = []
     const files = git('ls-tree', '-r', '-z', hash)
         .toString()
         .split('\0')
@@ -33,9 +35,13 @@ export function readCommit(repo: string, commit: string): { hash: string; files:
             const [info, path] = line.split('\t') as [string, string]
             const [mode, type, object] = info.split(' ') as [string, string, string]
             if (type !== 'blob' || mode === '120000') throw new Error(`Cannot seal ${path}: links and submodules are not supported`)
+            if (mode === '100755') runnable.push(path)
             return { path, data: new Uint8Array(git('cat-file', 'blob', object)) }
         })
-    return { hash, files }
+    const facts = { commit: hash, 'commit text': git('cat-file', 'commit', hash).toString(), 'runnable files': runnable.join('\n') }
+    // Fails for old repositories that use sha256 or another text encoding. Better now than after the sale.
+    if (!matchesCommit(files, facts)) throw new Error('These files do not add up to that commit, so nobody could check it later')
+    return { hash, files, facts }
 }
 
 const PICTURES = /\.(png|jpe?g|webp|bmp)$/i

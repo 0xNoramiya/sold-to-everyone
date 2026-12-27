@@ -44,8 +44,7 @@ async function storageFor(kind: string, folder: string, creator: KeyPairSigner):
 function readWork(values: Values): { files: SourceFile[]; facts: Record<string, string> } {
     const repo = optional(values, 'repo')
     if (repo) {
-        const { hash, files } = readCommit(repo, optional(values, 'commit') ?? 'HEAD')
-        return { files, facts: { commit: hash } }
+        return readCommit(repo, optional(values, 'commit') ?? 'HEAD')
     }
     const folder = need(values, 'work')
     if (!existsSync(folder)) throw new Usage(`${folder} does not exist`)

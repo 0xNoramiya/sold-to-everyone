@@ -1,4 +1,5 @@
 export * from './bytes.js'
+export * from './commit.js'
 export * from './manifest.js'
 export * from './media.js'
 export * from './pack.js'
