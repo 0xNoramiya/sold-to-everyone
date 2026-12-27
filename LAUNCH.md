@@ -56,7 +56,7 @@ An ordinary `scripts/build.sh` gives the same file, byte for byte. So what the t
 
 | Must be refused | Error |
 | --- | --- |
-| The creator collects the raise before the key is public | 7041, key not published |
+| The creator collects the raise before the key is public | 7043, key not published |
 | The creator's own wallet asks Meteora for the raise | 6022, not permitted |
 | The creator's own wallet asks Meteora for the bidding fees | 6053, unauthorized |
 | Somebody declares a default before the hour is over | 7045, grace not over |
