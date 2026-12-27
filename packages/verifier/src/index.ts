@@ -108,7 +108,7 @@ export async function verifyLot({ rpc, lot: address, fetchUri = fetchHttp, manif
     }
     let manifest: Manifest
     try {
-        const bytes = await fetchUri(uri)
+        const bytes = await fetchUri(uri, (candidate) => hashManifest(candidate) === hex(lot.manifestHash))
         const same = hashManifest(bytes) === hex(lot.manifestHash)
         say('manifest', same, 'The manifest is the committed one', same ? `Its hash is ${hex(lot.manifestHash)}.` : 'The file in storage has a different hash.')
         if (!same) return finish()

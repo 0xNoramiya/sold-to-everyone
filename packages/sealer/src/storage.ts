@@ -9,7 +9,8 @@ export interface Storage {
     put(bytes: Bytes, contentType: string): Promise<string>
 }
 
-export type FetchUri = (uri: string) => Promise<Bytes>
+/** `fits` says whether the bytes are the right ones, so a source that serves junk can be skipped. */
+export type FetchUri = (uri: string, fits?: (bytes: Bytes) => boolean) => Promise<Bytes>
 
 /** Turbo stores items up to 105 KiB for free. 100 KiB leaves room for its own headers. */
 export const MAX_PART = 100 * 1024
@@ -39,24 +40,47 @@ export function splitPart(part: StoredPart, bytes: Bytes, pieceSize: number): By
 }
 
 export async function downloadPieces(parts: readonly StoredPart[], pieceSize: number, fetchUri: FetchUri): Promise<Bytes[]> {
-    const downloaded = await Promise.all(parts.map(async (part) => splitPart(part, await fetchUri(part.uri), pieceSize)))
+    const downloaded = await Promise.all(parts.map(async (part) =>
+        splitPart(part, await fetchUri(part.uri, (bytes) => bytesToHex(sha256(bytes)) === part.sha256), pieceSize)))
     return downloaded.flat()
 }
 
 /** Arweave has many front doors. Any of them serves the same bytes, and the hashes decide. */
-export const GATEWAYS = ['https://arweave.net', 'https://ar-io.dev', 'https://permagate.io']
+export const GATEWAYS = ['https://ar-io.dev', 'https://arweave.net', 'https://turbo-gateway.com', 'https://permagate.io']
+const NEXT_GATEWAY_AFTER = 2_000
+const GIVE_UP_AFTER = 30_000
 
-export async function fetchHttp(uri: string): Promise<Bytes> {
+/**
+ * Asks one gateway, and another every two seconds or as soon as one fails. The first right
+ * answer wins. A slow or lying gateway costs time, never correctness.
+ */
+export async function fetchHttp(uri: string, fits: (bytes: Bytes) => boolean = () => true): Promise<Bytes> {
     const urls = uri.startsWith('ar://') ? GATEWAYS.map((gateway) => `${gateway}/${uri.slice(5)}`) : [uri]
-    let failure: unknown
-    for (const url of urls) {
-        try {
-            const response = await fetch(url)
-            if (response.ok) return new Uint8Array(await response.arrayBuffer())
-            failure = new Error(`${url} answered ${response.status}`)
-        } catch (error) {
-            failure = error
-        }
+    const stop = new AbortController()
+    const ask = async (url: string): Promise<Bytes> => {
+        const response = await fetch(url, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(GIVE_UP_AFTER)]) })
+        if (!response.ok) throw new Error(`${url} answered ${response.status}`)
+        const bytes = new Uint8Array(await response.arrayBuffer())
+        if (!fits(bytes)) throw new Error(`${url} served something else than what was committed`)
+        return bytes
     }
-    throw failure
+    let failed: Promise<unknown> = Promise.resolve()
+    const answers = urls.map((url, i) => {
+        const before = failed
+        const answer = (async () => {
+            if (i > 0) await Promise.race([before, new Promise((resolve) => setTimeout(resolve, i * NEXT_GATEWAY_AFTER))])
+            return ask(url)
+        })()
+        // Settles when this one has failed. If it succeeds, nobody needs the next one.
+        failed = answer.then(() => new Promise(() => undefined), () => undefined)
+        return answer
+    })
+    try {
+        return await Promise.any(answers)
+    } catch (error) {
+        const [first] = (error as AggregateError).errors as unknown[]
+        throw first instanceof Error && first.name !== 'TimeoutError' ? first : new Error(`Storage did not answer for ${uri}`)
+    } finally {
+        stop.abort()
+    }
 }

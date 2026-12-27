@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a lot</title>
+<style>
+    body { margin: 0 auto; max-width: 46rem; padding: 2rem 1rem 4rem; background: #cfefdc; color: #000; font: 1.0625rem/1.5 'Helvetica Neue', Arial, sans-serif; }
+    h1 { font-size: 2rem; line-height: 1.1; }
+    form { display: grid; gap: 0.75rem; }
+    label { display: grid; gap: 0.25rem; font-weight: 600; }
+    input, button { font: inherit; padding: 0.625rem 0.75rem; border: 3px solid #000; background: #fff; color: #000; min-height: 3rem; }
+    button { background: #ff5f0f; font-weight: 700; cursor: pointer; }
+    :focus-visible { outline: 4px solid #ff5f0f; outline-offset: 3px; }
+    ol { list-style: none; padding: 0; }
+    li { padding: 0.75rem 0; border-top: 2px solid #000; display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border: 3px solid #000; padding: 1rem; max-height: 14rem; overflow: auto; font: inherit; font-size: 0.9375rem; }
+</style>
+<h1>Check a lot</h1>
+<p>This page is one file. It talks to the RPC you name and to public storage, and to nothing else. Save it and open it from your own disk if you like.</p>
+<form id="form">
+    <label>Address of the lot <input id="lot" required autocomplete="off" spellcheck="false"></label>
+    <label>RPC to read the chain from <input id="rpc" required type="url" value="https://api.devnet.solana.com"></label>
+    <button>Check it</button>
+</form>
+<div id="out" aria-live="polite"></div>
+<script type="module">/* script */</script>
+</html>

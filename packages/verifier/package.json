@@ -8,14 +8,15 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./verify.html": "./dist/verify.html"
   },
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json"
+    "build": "tsc -p tsconfig.json && node page/build.mjs"
   },
   "dependencies": {
     "@sold-to-everyone/client": "workspace:*",
@@ -23,5 +24,8 @@
   },
   "peerDependencies": {
     "@solana/kit": "^8.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }
