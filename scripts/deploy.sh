@@ -6,15 +6,24 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [ $# = 3 ] || { echo "Usage: scripts/deploy.sh <rpc url> <deployer keypair> <program keypair>"; exit 1; }
 rpc=$1 deployer=$2 program=$3
-so=target/deploy/sold_to_everyone.so
 
 [ "$(solana genesis-hash -u "$rpc")" != 5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d ] || { echo "This is mainnet. Read MAINNET.md."; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "Commit first. A build of a dirty tree cannot be checked by anybody."; exit 1; }
 
-solana-verify build --library-name sold_to_everyone
+# From a clean clone, so only what is committed counts. Docs do not change a program, so a build is
+# kept under the hash of everything that does.
+inputs=$(git rev-parse HEAD:programs HEAD:idls HEAD:Cargo.toml HEAD:Cargo.lock HEAD:rust-toolchain.toml | sha256sum | cut -c1-16)
+build=${S2E_BUILDS:-$HOME/.cache/sold-to-everyone}/$inputs
+so=$build/target/deploy/sold_to_everyone.so
+if [ ! -f "$so" ]; then
+    mkdir -p "$(dirname "$build")"
+    git clone -q . "$build"
+    (cd "$build" && solana-verify build --library-name sold_to_everyone)
+fi
 built=$(solana-verify get-executable-hash "$so")
 id=$(solana address -k "$program")
 echo "Commit  $(git rev-parse HEAD)"
+echo "Build   $build"
 echo "Program $id"
 echo "Hash    $built"
 echo "Size    $(stat -c %s "$so") bytes, $(solana rent "$(($(stat -c %s "$so") + 45))" -u "$rpc" | tail -1)"

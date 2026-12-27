@@ -33,6 +33,23 @@ Costs per step are measured in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 | Meteora Dynamic Bonding Curve | `dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN` |
 | Meteora DAMM v2 | `cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG` |
 
+## The program
+
+| What | Value |
+| --- | --- |
+| Hash of the verifiable build | `9c834b145dd0c5811f3fcfa9445ba05b05dd2f628e9bf02c7bcbfbae120a6653` |
+| Size | 412,760 bytes |
+
+Anybody can build it again and get the same hash. It takes about ten minutes and needs Docker:
+
+```sh
+cargo install solana-verify --locked --version 0.6.2
+solana-verify build --library-name sold_to_everyone
+solana-verify get-executable-hash target/deploy/sold_to_everyone.so
+```
+
+An ordinary `scripts/build.sh` gives the same file, byte for byte. So what the tests ran against is what gets deployed.
+
 ## The two rehearsals
 
 `scripts/rehearsal.ts` takes a lot through its whole life and writes down every transaction. Steps that must fail are sent anyway, so the refusal itself is on the chain.
