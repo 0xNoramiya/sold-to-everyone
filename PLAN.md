@@ -40,11 +40,11 @@ Given on 27 December 2026:
 - Funding the devnet deployer. The faucet wants a browser login.
 - Permanent Arweave uploads, for Lot 001 and for what visitors sell. See below.
 - Pushing this repo to a public place, and putting the site on a public URL.
+- Opening Lot 001.
 
 Still open:
 
-- Opening Lot 001.
-- Revoking the upgrade authority. It cannot be undone.
+- Revoking the upgrade authority. It cannot be undone. Asked on 27 December 2026, and the answer was to keep it for now.
 - Making the website's repo public after Lot 001 sells.
 
 ## What differed from the brief

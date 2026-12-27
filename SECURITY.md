@@ -48,7 +48,7 @@ These are limits of the design. No test fixes them.
 **Other people's code**
 
 - **Meteora can upgrade its programs.** All five promises depend on them.
-- **Our program can be upgraded until its authority is revoked.** The site shows live whether that has happened.
+- **Our program can still be upgraded.** Whoever holds the deployer's key can put another program in its place, and that one could take a raise without publishing a key. All our promises hold for the program that is there now. The authority can be given up for good, and has not been. The site and `s2e verify` read that from the chain.
 - **We trust the RPC.** The verifier checks hashes, but an RPC that lies about the Lot account can fool it. Use one you trust, or two.
 
 ## How we attacked it
