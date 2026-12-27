@@ -66,6 +66,24 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8))
 
+  packages/cli:
+    dependencies:
+      '@ardrive/turbo-sdk':
+        specifier: 2.2.0
+        version: 2.2.0(bufferutil@4.3.0)(debug@4.4.3)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.2.0)
+      '@solana/kit':
+        specifier: ^8.6.0
+        version: 8.7.0(bufferutil@4.3.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.2.0)
+      '@sold-to-everyone/client':
+        specifier: workspace:*
+        version: link:../client
+      '@sold-to-everyone/sealer':
+        specifier: workspace:*
+        version: link:../sealer
+      '@sold-to-everyone/verifier':
+        specifier: workspace:*
+        version: link:../verifier
+
   packages/client:
     dependencies:
       '@meteora-ag/cp-amm-sdk':

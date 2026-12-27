@@ -83,6 +83,9 @@ describe('no key, no money', () => {
         }
         await tryAll()
         await lot.hammer()
+        // Meteora uses one code for "not finished" and "not your raise". The curve is finished
+        // from here on, so from here on it can only mean the second.
+        expect(lot.poolState.quoteReserve).toBeGreaterThanOrEqual(lot.configState.migrationQuoteThreshold)
         await tryAll()
         await lot.migrate(stranger)
         await tryAll()

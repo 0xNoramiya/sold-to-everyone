@@ -1,0 +1,69 @@
+# Plan
+
+What we are building, in what order, and what we learned on the way. Proof that something works goes in `LAUNCH.md`, not here.
+
+## The idea
+
+A creator locks up a finished work and sets a reserve. People bid by buying the lot's coin on a Meteora bonding curve. When the reserve is met, the only way for the creator to be paid is to publish the key. Then the work is free for everybody.
+
+## Who holds what
+
+| Thing | Held by | Why |
+| --- | --- | --- |
+| Creator role on the curve | the Lot account | The raise and the fees can only leave through our program |
+| Liquidity position after migration | the Lot account | Pool fees follow the same rule, forever |
+| Partner role on the config | the House account | Nothing can spend from it, so nobody has a side door |
+| Payout address | written in the Lot when it is created | Whoever calls a payout, the money goes to the same place |
+| Master key | the creator, until they publish it | Never sent to a server |
+
+No instruction hands the creator role to anyone else. The program has no admin key and no pause.
+
+## Steps
+
+1. [x] Program: ten instructions, checked against Meteora's pinned IDLs.
+2. [x] Client: generated from our IDL, plus one function per thing a person can do.
+3. [x] Sealer core: pack, split, encrypt, roots, proofs, previews.
+4. [x] Tests from the brief: lifecycle, money rules, one test per config field, attacks, random sequences.
+5. [ ] Sealer command line tool.
+6. [ ] Verifier: library, command line tool and a page that runs from a file.
+7. [ ] Docs: format, security review, mainnet gaps, readme.
+8. [ ] Website: the room, lot page, practice lot, consign, verify, how it works.
+9. [ ] Browser tests on a local validator, on a phone-sized screen.
+10. [ ] Devnet: deploy, one sale, one default with refunds.
+11. [ ] Lot 001: secret scan, licence check, seal, open.
+12. [ ] Video and post drafts.
+
+## Things that need a yes from the owner
+
+- Funding the devnet deployer. The faucet wants a browser login.
+- Permanent Arweave uploads. See below.
+- Pushing a repo, making one public, or putting the site on a public URL.
+- Revoking the upgrade authority. It cannot be undone.
+- Making the website's repo public after Lot 001 sells.
+
+## What differed from the brief
+
+- **The devnet programs are not the ones in Meteora's SDK.** All three differ in size and hash. The tests pass on both. `scripts/fetch-binaries.sh` gets both sets and prints the hashes.
+- **Rent is lower than the brief says.** Devnet charges 2,575 lamports per byte, about 0.00075 SOL for a token account. Opening a pool costs 0.0156 SOL and a migration 0.0084. `docs/MEASUREMENTS.md` has every step.
+- **Three previews do not always fit in a transaction.** They do up to 256 pieces. Above that the proofs are one step longer, so the client sends two at a time.
+- **Turbo's sandbox is not storage.** It deletes uploads after about three days and never posts them to Arweave. Lot 001 has to stay readable until it sells and after, so its ciphertext needs the permanent network. That is free at this size, but it is a public upload nobody can delete.
+- **Meteora rounds the last bid up.** The curve can end one lamport over the reserve.
+- **Our error codes start at 7000.** Meteora's start at 6000. A test that expects "not published" must not pass because Meteora said something else with the same number.
+
+## Checks we added to the brief's list
+
+The brief lists what `open_bidding` must check in the Meteora config. These holes were still open, so the program checks them too:
+
+- The bidding fee is a flat 1 percent, with no schedule and no dynamic part. A config could otherwise charge 50 percent.
+- No discount for the first swap, which would let a creator buy first and cheaper.
+- The price may not double between the first bid and the last. The house curve rises 1.87 times.
+- Nearly all of the supply has to be on the curve or in the pool. Otherwise a creator could hold back tokens and claim refunds with them.
+- Bidding cannot open on a lot whose key is already public.
+
+## Choices
+
+- **Refund rate.** After a default, each token gets its share of the vault, counted over the whole supply. Tokens in the pool count too, because anyone can buy them and claim. If nobody does, that part of the vault stays where it is.
+- **Payouts go to the token account that belongs to the payout address.** One address to check, and no way to pass another.
+- **An expired draw voids the lot instead of failing.** A failed transaction leaves no trace, and people should be able to see how often a creator had to start again.
+- **Lot accounts are never closed.** The rent, 0.0022 SOL, buys a permanent record of void and abandoned lots.
+- **Pictures and sound are sealed uncompressed,** as tiled TIFF and plain WAV. Any piece of them can be shown alone. A slice of a JPEG cannot.

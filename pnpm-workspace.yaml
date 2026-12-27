@@ -3,3 +3,10 @@ packages:
 minimumReleaseAgeExclude:
   - '@meteora-ag/cp-amm-sdk@2.0.1'
   - '@meteora-ag/dynamic-bonding-curve-sdk@3.0.1'
+# Optional native speed-ups of transitive packages. Everything works without them.
+ignoredBuiltDependencies:
+  - bigint-buffer
+  - bufferutil
+  - keccak
+  - secp256k1
+  - utf-8-validate

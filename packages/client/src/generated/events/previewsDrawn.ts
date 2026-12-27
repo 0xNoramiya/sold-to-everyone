@@ -9,11 +9,13 @@
 import {
   combineCodec,
   containsBytes,
+  fixDecoderSize,
   fixEncoderSize,
   getAddressDecoder,
   getAddressEncoder,
   getArrayDecoder,
   getArrayEncoder,
+  getBytesDecoder,
   getBytesEncoder,
   getConstantDecoder,
   getConstantEncoder,
@@ -23,6 +25,8 @@ import {
   getStructEncoder,
   getU16Decoder,
   getU16Encoder,
+  getU64Decoder,
+  getU64Encoder,
   type Address,
   type FixedSizeCodec,
   type FixedSizeDecoder,
@@ -40,10 +44,19 @@ export function getPreviewsDrawnEventDiscriminatorBytes(): ReadonlyUint8Array {
   );
 }
 
-export type PreviewsDrawnEvent = { lot: Address; drawn: Array<number> };
+export type PreviewsDrawnEvent = {
+  lot: Address;
+  /** The chain forgets old slot hashes. With these two, anyone can repeat the draw later. */
+  slot: bigint;
+  slotHash: ReadonlyUint8Array;
+  drawn: Array<number>;
+};
 
 export type PreviewsDrawnEventArgs = {
   lot: Address | HasAddress;
+  /** The chain forgets old slot hashes. With these two, anyone can repeat the draw later. */
+  slot: number | bigint;
+  slotHash: ReadonlyUint8Array;
   drawn: Array<number>;
 };
 
@@ -52,6 +65,8 @@ export function getPreviewsDrawnEventEncoder(): FixedSizeEncoder<PreviewsDrawnEv
   return getHiddenPrefixEncoder(
     getStructEncoder([
       ["lot", getAddressEncoder()],
+      ["slot", getU64Encoder()],
+      ["slotHash", fixEncoderSize(getBytesEncoder(), 32)],
       ["drawn", getArrayEncoder(getU16Encoder(), { size: 10 })],
     ]),
     [getConstantEncoder(PREVIEWS_DRAWN_EVENT_DISCRIMINATOR)],
@@ -63,6 +78,8 @@ export function getPreviewsDrawnEventDecoder(): FixedSizeDecoder<PreviewsDrawnEv
   return getHiddenPrefixDecoder(
     getStructDecoder([
       ["lot", getAddressDecoder()],
+      ["slot", getU64Decoder()],
+      ["slotHash", fixDecoderSize(getBytesDecoder(), 32)],
       ["drawn", getArrayDecoder(getU16Decoder(), { size: 10 })],
     ]),
     [getConstantDecoder(PREVIEWS_DRAWN_EVENT_DISCRIMINATOR)],

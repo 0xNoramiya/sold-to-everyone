@@ -77,7 +77,7 @@ pub fn verify_proof(
 pub enum SlotLookup {
     TooEarly,
     Expired,
-    Found([u8; 32]),
+    Found { slot: u64, hash: [u8; 32] },
 }
 
 /// Finds the hash of the smallest slot >= `target` in raw `SlotHashes` data.
@@ -115,7 +115,7 @@ pub fn find_slot_hash(data: &[u8], target: u64) -> SlotLookup {
     }
     let mut hash = [0u8; 32];
     hash.copy_from_slice(&entries[low * ENTRY + 8..(low + 1) * ENTRY]);
-    SlotLookup::Found(hash)
+    SlotLookup::Found { slot: slot_at(low), hash }
 }
 
 /// Picks `PREVIEWS` distinct piece numbers. Values out of range are thrown away rather
@@ -160,7 +160,9 @@ mod tests {
         let data = slot_hashes(&[20, 18, 15, 14, 10]);
         for (target, expected) in [(10, 10), (11, 14), (14, 14), (15, 15), (16, 18), (19, 20), (20, 20)] {
             match find_slot_hash(&data, target) {
-                SlotLookup::Found(hash) => assert_eq!(hash, [expected as u8; 32], "target {target}"),
+                SlotLookup::Found { slot, hash } => {
+                    assert_eq!((slot, hash), (expected, [expected as u8; 32]), "target {target}");
+                }
                 _ => panic!("target {target} not found"),
             }
         }

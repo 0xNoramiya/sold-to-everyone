@@ -2429,6 +2429,22 @@
             "type": "pubkey"
           },
           {
+            "name": "slot",
+            "docs": [
+              "The chain forgets old slot hashes. With these two, anyone can repeat the draw later."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "slot_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
             "name": "drawn",
             "type": {
               "array": [

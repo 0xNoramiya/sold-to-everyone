@@ -111,10 +111,10 @@ pub fn draw_previews(ctx: Context<DrawPreviews>) -> Result<()> {
             lot.status = Status::Void;
             emit!(LotVoided { lot: lot_key });
         }
-        SlotLookup::Found(slot_hash) => {
-            lot.drawn = crypto::draw(&slot_hash, &lot_key, &lot.key_root, lot.pieces);
+        SlotLookup::Found { slot, hash } => {
+            lot.drawn = crypto::draw(&hash, &lot_key, &lot.key_root, lot.pieces);
             lot.status = Status::Drawn;
-            emit!(PreviewsDrawn { lot: lot_key, drawn: lot.drawn });
+            emit!(PreviewsDrawn { lot: lot_key, slot, slot_hash: hash, drawn: lot.drawn });
         }
     }
     Ok(())
@@ -226,6 +226,9 @@ pub struct LotCreated {
 #[event]
 pub struct PreviewsDrawn {
     pub lot: Pubkey,
+    /// The chain forgets old slot hashes. With these two, anyone can repeat the draw later.
+    pub slot: u64,
+    pub slot_hash: [u8; 32],
     pub drawn: [u16; PREVIEWS],
 }
 
