@@ -45,8 +45,11 @@ export async function downloadPieces(parts: readonly StoredPart[], pieceSize: nu
     return downloaded.flat()
 }
 
-/** Arweave has many front doors. Any of them serves the same bytes, and the hashes decide. */
-export const GATEWAYS = ['https://ar-io.dev', 'https://arweave.net', 'https://turbo-gateway.com', 'https://permagate.io']
+/**
+ * Arweave has many front doors. Any of them serves the same bytes, and the hashes decide.
+ * Turbo's own comes first, because the others take a while to notice a new file.
+ */
+export const GATEWAYS = ['https://turbo-gateway.com', 'https://arweave.net', 'https://ar-io.dev', 'https://permagate.io']
 const NEXT_GATEWAY_AFTER = 2_000
 const GIVE_UP_AFTER = 30_000
 
