@@ -43,7 +43,7 @@ You are not buying a copy. You are making sure everyone gets one.
 
 ## Try it
 
-You need Node 22.18, pnpm 10, Rust, and the Solana 4.1 tools.
+You need Node 22.18, pnpm 12, Rust, and the Solana 4.1 tools.
 
 ```sh
 pnpm install

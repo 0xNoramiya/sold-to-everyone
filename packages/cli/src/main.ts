@@ -12,7 +12,7 @@ For creators
                --title <text> --author <text> --license <text> --reserve <amount>
                --quote-mint <address> --wallet <keypair.json> --out <new folder>
                [--lot-id <number>] [--grace-hours <hours>] [--payout <address>]
-               [--storage folder|turbo-sandbox|turbo-permanent] [--key-file <path>]
+               [--storage folder|turbo-sandbox|turbo-permanent|http://localhost:...] [--key-file <path>]
                [--description <text>] [--name <coin name>] [--symbol <ticker>]
                [--config <address>] [--keep-media]
   s2e open     <folder from seal> --wallet <keypair.json>

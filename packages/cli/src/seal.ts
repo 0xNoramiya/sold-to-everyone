@@ -37,6 +37,17 @@ const PLAN = 'plan.json'
 
 async function storageFor(kind: string, folder: string, creator: KeyPairSigner): Promise<Storage> {
     if (kind === 'folder') return folderStorage(join(folder, 'storage'))
+    // For rehearsals on this computer: a server that keeps what it is sent and answers with an address.
+    if (/^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(kind)) {
+        return {
+            name: kind,
+            async put(bytes) {
+                const answer = await fetch(kind, { method: 'POST', body: bytes as BodyInit })
+                if (!answer.ok) throw new Usage(`${kind} answered ${answer.status}`)
+                return ((await answer.json()) as { uri: string }).uri
+            },
+        }
+    }
     if (kind !== 'turbo-sandbox' && kind !== 'turbo-permanent') throw new Usage(`Unknown storage: ${kind}`)
     return turboStorage({ signer: await uploadSigner(creator.keyPair), network: kind === 'turbo-sandbox' ? 'sandbox' : 'permanent' })
 }
