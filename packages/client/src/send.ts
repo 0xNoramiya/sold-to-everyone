@@ -27,7 +27,7 @@ export class Refused extends Error {
         /** Set when the transaction reached the chain and failed there. */
         readonly signature?: Signature,
     ) {
-        super(explainCode(code, logs))
+        super(explainCode(code, logs, signature !== undefined))
     }
 }
 

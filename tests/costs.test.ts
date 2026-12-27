@@ -1,4 +1,5 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { getAddressEncoder, getProgramDerivedAddress, getU64Encoder } from '@solana/kit'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import type { Instruction, KeyPairSigner } from '@solana/kit'
 import { Chain } from './helpers/chain.js'
@@ -72,18 +73,21 @@ test('every step fits in one transaction and in its compute limit', async () => 
 
     for (const { step, limit, bytes, units } of rows) {
         expect(bytes, step).toBeLessThanOrEqual(1232)
-        // Finding a program address costs a random number of tries, so leave room.
-        expect(units * 1.3, `${step} used ${units}, limit ${client.COMPUTE[limit]}`).toBeLessThan(client.COMPUTE[limit])
-        expect(units * 4, `${step} asks for far more than it uses`).toBeGreaterThan(client.COMPUTE[limit])
+        // Finding a program address costs 1,500 a try, and the number of tries is random. Leave room for twenty more.
+        expect(units + 20 * 1_500, `${step} used ${units}, limit ${client.COMPUTE[limit]}`).toBeLessThanOrEqual(client.COMPUTE[limit])
+        expect(units * 2 + 60_000, `${step} asks for far more than it uses`).toBeGreaterThan(client.COMPUTE[limit])
     }
 
     if (process.env.S2E_WRITE_DOCS) {
         const line = ({ step, limit, bytes, units, lamports }: Row) =>
             `| ${step} | ${bytes} | ${units.toLocaleString('en')} | ${client.COMPUTE[limit].toLocaleString('en')} | ${(Number(lamports) / 1e9).toFixed(6)} |`
         mkdirSync('docs', { recursive: true })
+        // Everything after the table was written by a person.
+        const old = existsSync('docs/MEASUREMENTS.md') ? readFileSync('docs/MEASUREMENTS.md', 'utf8') : ''
+        const rest = old.includes('\n## ') ? old.slice(old.indexOf('\n## ')) : ''
         writeFileSync('docs/MEASUREMENTS.md', `# Measurements
 
-Written by \`tests/costs.test.ts\`. Do not edit by hand. Run \`S2E_WRITE_DOCS=1 pnpm vitest run tests/costs.test.ts\`.
+The table is written by \`tests/costs.test.ts\`. Do not edit it by hand. Run \`S2E_WRITE_DOCS=1 pnpm vitest run tests/costs.test.ts\`.
 
 These are LiteSVM runs against ${process.env.S2E_BINARIES === 'devnet' ? 'the binaries dumped from devnet' : "the binaries in Meteora's SDK"}, with a lot of 512 pieces, the most a lot can have.
 The cost is what the payer's balance went down by: rent, plus the 5,000 lamport fee for each signature. It leaves out priority fees.
@@ -91,6 +95,27 @@ The cost is what the payer's balance went down by: rent, plus the 5,000 lamport 
 | Step | Bytes, of 1,232 | Compute units | Limit we ask for | Cost in SOL |
 | --- | ---: | ---: | ---: | ---: |
 ${rows.map(line).join('\n')}
-`)
+${rest}`)
     }
+})
+
+test('a lot whose address takes many tries to find still fits', async () => {
+    const chain = await Chain.start()
+    const bank = await Bank.open(chain)
+    const { creator, state } = await TestLot.commit(chain, bank)
+    // About one lot in a thousand is this unlucky. 25,000 units were not enough for it.
+    let lotId = 0n
+    for (let tries = 0; tries < 11; ) {
+        const seeds = ['lot', getAddressEncoder().encode(creator.address), getU64Encoder().encode(++lotId)]
+        const [, bump] = await getProgramDerivedAddress({ programAddress: client.SOLD_TO_EVERYONE_PROGRAM_ADDRESS, seeds })
+        tries = 256 - bump
+    }
+    const { instructions } = await client.createLot({ creator, payer: creator, args: { ...state, lotId } })
+    const { units } = await chain.send(instructions, creator, client.COMPUTE.createLot)
+    expect(units).toBeGreaterThan(25_000)
+})
+
+test('a refusal says whether a fee was paid', () => {
+    expect(new client.Refused(null, []).message).toBe('The network refused this. Nothing was spent.')
+    expect(new client.Refused(null, [], '5' as never).message).toBe('The network refused this. Nothing was spent except the network fee.')
 })

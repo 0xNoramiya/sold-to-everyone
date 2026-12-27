@@ -29,7 +29,7 @@ No instruction hands the creator role to anyone else. The program has no admin k
 7. [x] Docs: format, security review, mainnet gaps, readme.
 8. [x] Website: the room, lot page, practice lot, consign, verify, how it works.
 9. [x] Browser tests on a local validator: phone, desktop, Firefox, and WebKit as an iPhone.
-10. [ ] Devnet: deploy, one sale, one default with refunds.
+10. [x] Devnet: deploy, one sale, one default with refunds.
 11. [ ] Lot 001: secret scan, licence check, seal, open.
 12. [ ] Video and post drafts.
 
@@ -49,6 +49,7 @@ Still open:
 
 ## What differed from the brief
 
+- **Compute limits have to fit unlucky lots.** Finding a program address takes a random number of tries at 1,500 units each. Our first limits had room for about ten in `create_lot`, so one lot in a thousand could never be committed, and trying again did not help. A browser test hit it. Every limit now has room for more than twenty extra tries, and a test commits an unlucky lot.
 - **The devnet programs are not the ones in Meteora's SDK.** All three differ in size and hash. The tests pass on both. `scripts/fetch-binaries.sh` gets both sets and prints the hashes.
 - **Rent is lower than the brief says.** Devnet charges 2,575 lamports per byte, about 0.00075 SOL for a token account. Opening a pool costs 0.0156 SOL and a migration 0.0084. `docs/MEASUREMENTS.md` has every step.
 - **Three previews do not always fit in a transaction.** They do up to 256 pieces. Above that the proofs are one step longer, so the client sends two at a time.

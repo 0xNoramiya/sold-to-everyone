@@ -34,8 +34,8 @@ const METEORA: Partial<Record<number, string>> = {
 
 const TOKEN: Partial<Record<number, string>> = { 1: 'There is not enough in this account for that.' }
 
-/** Turns a failed transaction into one sentence that a bidder can act on. */
-export function explainCode(code: number | null, logs: readonly string[] = []): string {
+/** Turns a failed transaction into one sentence that a bidder can act on. `sent` is false when it only failed in a rehearsal. */
+export function explainCode(code: number | null, logs: readonly string[] = [], sent = true): string {
     const name = code === null ? undefined : ours.get(code)?.replace('SOLD_TO_EVERYONE_ERROR__', '')
     if (name) return PLAIN[name] ?? `${programMessage(logs) ?? name.toLowerCase().replaceAll('_', ' ')}.`
     if (code !== null && METEORA[code]) return METEORA[code]
@@ -45,7 +45,7 @@ export function explainCode(code: number | null, logs: readonly string[] = []): 
     if (code !== null && TOKEN[code]) return TOKEN[code]
     const meteora = code !== null && code >= 6000 && code < 7000 ? getDynamicBondingCurveErrorMessage(code as DynamicBondingCurveError) : null
     if (meteora) return `Meteora refused this: ${meteora}`
-    return `The network refused this${code === null ? '' : ` (error ${code})`}. Nothing was spent except the network fee.`
+    return `The network refused this${code === null ? '' : ` (error ${code})`}. Nothing was spent${sent ? ' except the network fee' : ''}.`
 }
 
 const programMessage = (logs: readonly string[]): string | undefined =>

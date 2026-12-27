@@ -4,7 +4,7 @@ What is on devnet, with links, and what is not. A line without a link has not ha
 
 ## Status
 
-The program is on devnet, and the chain holds exactly the build whose hash is below. [Deployed on 27 December 2026](https://explorer.solana.com/tx/24gwWxGSSozq3MvaQM8MM457TC1ED4Uda4S8gNazte8ANsSLvAXzqSSTJZgDUeB3Pt1fzRor2q9xRovVaVASMxZu?cluster=devnet). One sale has run from start to finish. One default is waiting for its hour of grace. The website is at https://sold-to-everyone.vercel.app. Lot 001 is not open yet. The upgrade authority is not revoked, so the deployer can still change the program.
+The program is on devnet, and the chain holds exactly the build whose hash is below. [Deployed on 27 December 2026](https://explorer.solana.com/tx/24gwWxGSSozq3MvaQM8MM457TC1ED4Uda4S8gNazte8ANsSLvAXzqSSTJZgDUeB3Pt1fzRor2q9xRovVaVASMxZu?cluster=devnet). One sale has run from start to finish. One default with refunds has too. The website is at https://sold-to-everyone.vercel.app. Lot 001 is not open yet. The upgrade authority is not revoked, so the deployer can still change the program.
 
 ## What has to be funded
 
@@ -84,7 +84,9 @@ Lot [28za6CxguVrwU48ZP8p9BCfJ114VhCiqL26wrCwmnhkt](https://explorer.solana.com/a
 
 ### One default, with refunds
 
-Lot [ErGdDA2cMzWZFVwpcBn4pHWoVvwDwm38Vb86hFfK3Reg](https://explorer.solana.com/address/ErGdDA2cMzWZFVwpcBn4pHWoVvwDwm38Vb86hFfK3Reg?cluster=devnet). The creator never publishes the key. The hour of grace is the shortest the program allows. **Not finished yet: the hour is still running.**
+Lot [ErGdDA2cMzWZFVwpcBn4pHWoVvwDwm38Vb86hFfK3Reg](https://explorer.solana.com/address/ErGdDA2cMzWZFVwpcBn4pHWoVvwDwm38Vb86hFfK3Reg?cluster=devnet). The creator never publishes the key. The hour of grace is the shortest the program allows.
+
+Alice held two thirds of the tokens and got 3.9053 back. Bob held one third and got 1.9531. The reserve was 10. After that the creator published the key anyway, and was paid nothing.
 
 | Step | Result | Transaction |
 | --- | --- | --- |
@@ -106,6 +108,11 @@ Lot [ErGdDA2cMzWZFVwpcBn4pHWoVvwDwm38Vb86hFfK3Reg](https://explorer.solana.com/a
 | The creator asks Meteora for the bid fees directly | Refused, error 6053 | [2UKDPNEb](https://explorer.solana.com/tx/2UKDPNEbRnJkzLeSqbsffF7iC52JoumAb5FMwZW7hGQ9sLyTRa2PZaDnMyqvUk3fpPxmjE8JL6itaxRz2BKQBnZv?cluster=devnet) |
 | A stranger migrates the pool | Done | [aUZd2V3U](https://explorer.solana.com/tx/aUZd2V3UbETwCiTNTdqC3WAERPoAYbu84t5gG5khddWeatBWtkMjGa7PwhV19KbqqF7jAgFpEizJtpaWXapNdYP?cluster=devnet) |
 | Default before the hour is over | Refused, error 7045 | [4ewbGk8g](https://explorer.solana.com/tx/4ewbGk8gHADtnHsYtdPozaXRexrawUTkmaTHjLtN1bsNVi9NhKkzodUoNFifE3Ta1eg2JCnZUyyiHMjaw4YwQvoQ?cluster=devnet) |
+| Anyone declares the default | Done | [5X6MG2gN](https://explorer.solana.com/tx/5X6MG2gN3doDbj4VEGwXLbh75GvfwdbL4iz1nvwqcEuSkojer45hQHHe71Lma3wptkpQ1BekJ4ucvkWP3eJWxign?cluster=devnet) |
+| Alice is refunded | Done | [3tjo3iwU](https://explorer.solana.com/tx/3tjo3iwUemSM8YAb7mNxjscM43TuohdAWZUW5cbkrP9ESaG4PEQsbZAtauGs4UEpFXxFj77krSP4npCZVshW7eoi?cluster=devnet) |
+| Bob is refunded | Done | [5d5drA6M](https://explorer.solana.com/tx/5d5drA6MkWtpiswTyoS3u7MyqskvPwy3tw8qQt9uaVjbtxP9qvGqhc3ppMq81GY1kkpEG1ANAjrZJC1mBLiXfara?cluster=devnet) |
+| The creator publishes too late | Done | [2aMhDR15](https://explorer.solana.com/tx/2aMhDR15RfgZVakzNw3yrq78Z8zTJGALu7k2W8ubd6GxMaAtb94CLDiamrpfjj4DvHXVUCquorj6bGhhLLRqkSGd?cluster=devnet) |
+| And is paid nothing | Refused, error 7046 | [4NL1KY78](https://explorer.solana.com/tx/4NL1KY78Skrmj6thahU5Shp3u3PCVDKXi651zBpsa8dFTaK921bsLzjMz9osFoyB7azXpyJU81C8Jk3zmmxd1pHg?cluster=devnet) |
 
 ### One that went void by accident
 

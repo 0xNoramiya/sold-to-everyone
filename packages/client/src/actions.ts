@@ -45,19 +45,23 @@ import {
 
 type DbcRpc = ConstructorParameters<typeof DynamicBondingCurveClient>[0]
 
-/** Compute limits, set from measured runs with room to spare. See `docs/MEASUREMENTS.md`. */
+/**
+ * Compute limits, set from measured runs. See `docs/MEASUREMENTS.md`. Every try at finding a program
+ * address costs 1,500, and an unlucky lot needs many, so each limit has room for more than twenty. A lot
+ * that does not fit could never be opened, because its address does not change on a second attempt.
+ */
 export const COMPUTE = {
-    createLot: 25_000,
-    draw: 20_000,
-    openPreviews: 40_000,
-    createConfig: 60_000,
-    openBidding: 200_000,
-    bid: 80_000,
+    createLot: 60_000,
+    draw: 40_000,
+    openPreviews: 50_000,
+    createConfig: 70_000,
+    openBidding: 220_000,
+    bid: 110_000,
     publishAndCollect: 400_000,
-    collect: 120_000,
+    collect: 150_000,
     migrate: 230_000,
-    declareDefault: 120_000,
-    refund: 45_000,
+    declareDefault: 180_000,
+    refund: 80_000,
 } as const
 
 export async function createLot(input: {
