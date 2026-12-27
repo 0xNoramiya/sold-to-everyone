@@ -25,3 +25,18 @@ The cost is what the payer's balance went down by: rent, plus the 5,000 lamport 
 | collect pool fees | 799 | 58,153 | 120,000 | 0.000759 |
 | declare default | 726 | 70,253 | 120,000 | 0.001514 |
 | claim refund | 532 | 20,657 | 45,000 | 0.000005 |
+
+## What public RPCs allow
+
+Read from the `x-ratelimit-method-limit` header of `https://api.devnet.solana.com` on 27 December 2026. The window is ten seconds, and refused calls count too.
+
+| Call | Per ten seconds |
+| --- | ---: |
+| `getSignatureStatuses`, `getSignaturesForAddress`, `getTransaction`, `getProgramAccounts` | 10 |
+| `sendTransaction` | 20 |
+| `getAccountInfo`, `getMultipleAccounts`, `getBlockHeight` | 50 |
+| `getLatestBlockhash` | 100 |
+| `simulateTransaction`, `getTokenAccountBalance` | 150 |
+| `getTokenLargestAccounts` | 0, always refused |
+
+`packages/client/src/rpc.ts` keeps a little under these. A site with visitors needs an RPC of its own for its server, because all of them share the server's address.
