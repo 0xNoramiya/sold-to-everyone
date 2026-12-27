@@ -14,13 +14,13 @@ The faucet at https://faucet.solana.com wants a browser login, so a script canno
 
 | What | SOL | Why |
 | --- | ---: | --- |
-| Deploying the program | 1.07 | Rent for 412,760 bytes. It comes back only if the program is closed. |
+| Deploying the program | 1.00 | Rent for 386,088 bytes. It comes back only if the program is closed. |
 | Two rehearsals, one sale and one default | 0.13 | Four wallets each: creator 0.032, two bidders 0.005 each, a stranger who does the cranking 0.02 |
 | Two kinds of test money | 0.01 | Mints with names |
 | Opening Lot 001 and publishing its key | 0.03 | 0.0207 to open, then the payout |
 | The porter: bids and paddles | 0.15 | 0.0015 for the first bid of each new paddle, then almost nothing |
 | The porter: practice lots | 0.60 | 0.02 each, so about 30. When it runs low, practice lots stop first and bids on Lot 001 go on. |
-| **Total** | **1.99** | Five would leave room for a second deploy and 100 more practice lots |
+| **Total** | **1.92** | Five would leave room for a second deploy and 100 more practice lots |
 
 Costs per step are measured in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 
@@ -38,13 +38,13 @@ Costs per step are measured in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 | What | Value |
 | --- | --- |
 | Hash of the verifiable build | `9c834b145dd0c5811f3fcfa9445ba05b05dd2f628e9bf02c7bcbfbae120a6653` |
-| Size | 412,760 bytes |
+| Size | 386,088 bytes |
 
 Anybody can build it again and get the same hash. It takes about ten minutes and needs Docker:
 
 ```sh
 cargo install solana-verify --locked --version 0.6.2
-solana-verify build --library-name sold_to_everyone
+solana-verify build --arch v3 --library-name sold_to_everyone
 solana-verify get-executable-hash target/deploy/sold_to_everyone.so
 ```
 

@@ -47,6 +47,7 @@ No instruction hands the creator role to anyone else. The program has no admin k
 - **Rent is lower than the brief says.** Devnet charges 2,575 lamports per byte, about 0.00075 SOL for a token account. Opening a pool costs 0.0156 SOL and a migration 0.0084. `docs/MEASUREMENTS.md` has every step.
 - **Three previews do not always fit in a transaction.** They do up to 256 pieces. Above that the proofs are one step longer, so the client sends two at a time.
 - **Turbo's sandbox is not storage.** It deletes uploads after about three days and never posts them to Arweave. Lot 001 has to stay readable until it sells and after, so its ciphertext needs the permanent network. That is free at this size, but it is a public upload nobody can delete.
+- **Solana's build tool makes programs that cannot be deployed.** `cargo-build-sbf` 4.1.2 still builds bytecode version 0 by default. Devnet and mainnet only accept version 3 for new programs. A local validator and LiteSVM run version 0 without a word. We found out by deploying to a local chain first. Everything is now built and tested as version 3.
 - **Meteora rounds the last bid up.** The curve can end one lamport over the reserve.
 - **Our error codes start at 7000.** Meteora's start at 6000. A test that expects "not published" must not pass because Meteora said something else with the same number.
 

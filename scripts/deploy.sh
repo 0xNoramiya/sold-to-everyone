@@ -18,7 +18,7 @@ so=$build/target/deploy/sold_to_everyone.so
 if [ ! -f "$so" ]; then
     mkdir -p "$(dirname "$build")"
     git clone -q . "$build"
-    (cd "$build" && solana-verify build --library-name sold_to_everyone)
+    (cd "$build" && solana-verify build --arch v3 --library-name sold_to_everyone)
 fi
 built=$(solana-verify get-executable-hash "$so")
 id=$(solana address -k "$program")

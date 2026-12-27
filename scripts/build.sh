@@ -6,7 +6,9 @@ cd "$(dirname "$0")/.."
 anchor="${ANCHOR:-anchor}"
 jobs="${CARGO_BUILD_JOBS:-4}"
 
-CARGO_BUILD_JOBS=$jobs cargo-build-sbf --manifest-path programs/sold_to_everyone/Cargo.toml & sbf=$!
+# Version 3 is the only bytecode that devnet and mainnet still accept from new programs. The tool
+# makes version 0 unless told otherwise, and that only fails at the very end of a deploy.
+CARGO_BUILD_JOBS=$jobs cargo-build-sbf --arch v3 --manifest-path programs/sold_to_everyone/Cargo.toml & sbf=$!
 CARGO_BUILD_JOBS=$jobs CARGO_TARGET_DIR=target/idl-build "$anchor" idl build -p sold_to_everyone -o idls/sold_to_everyone.json & idl=$!
 wait $sbf
 wait $idl
