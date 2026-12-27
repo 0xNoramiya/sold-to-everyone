@@ -4,7 +4,7 @@ What is on devnet, with links, and what is not. A line without a link has not ha
 
 ## Status
 
-The program is on devnet, and the chain holds exactly the build whose hash is below. [Deployed on 27 December 2026](https://explorer.solana.com/tx/24gwWxGSSozq3MvaQM8MM457TC1ED4Uda4S8gNazte8ANsSLvAXzqSSTJZgDUeB3Pt1fzRor2q9xRovVaVASMxZu?cluster=devnet). One sale has run from start to finish. One default is waiting for its hour of grace. The website is at https://sold-to-everyone.vercel.app. Lot 001 is not open yet. The upgrade authority is not revoked yet, so until then the deployer can still change the program.
+The program is on devnet, and the chain holds exactly the build whose hash is below. [Deployed on 27 December 2026](https://explorer.solana.com/tx/24gwWxGSSozq3MvaQM8MM457TC1ED4Uda4S8gNazte8ANsSLvAXzqSSTJZgDUeB3Pt1fzRor2q9xRovVaVASMxZu?cluster=devnet). One sale has run from start to finish. One default is waiting for its hour of grace. The website is at https://sold-to-everyone.vercel.app. Lot 001 is not open yet. The upgrade authority is not revoked, so the deployer can still change the program.
 
 ## What has to be funded
 
@@ -27,7 +27,7 @@ Costs per step are measured in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 | What | Address |
 | --- | --- |
 | Program | [ATkEztJrUo2dMYDFUA72FdVPvNcsq5ffUUcQaG7fHYir](https://explorer.solana.com/address/ATkEztJrUo2dMYDFUA72FdVPvNcsq5ffUUcQaG7fHYir?cluster=devnet) |
-| Deployer, and upgrade authority until it is revoked | `AnV6qaPAZJ2BXdx6dEFJFCZCohUy8rvqMuEByE9nqqNc` |
+| Deployer, and upgrade authority. It is not revoked. | `AnV6qaPAZJ2BXdx6dEFJFCZCohUy8rvqMuEByE9nqqNc` |
 | Meteora Dynamic Bonding Curve | `dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN` |
 | Meteora DAMM v2 | `cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG` |
 
