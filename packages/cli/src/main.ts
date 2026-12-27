@@ -3,7 +3,7 @@ import { parseArgs } from 'node:util'
 import { Refused } from '@sold-to-everyone/client'
 import { Usage, type Values } from './options.js'
 import { openCommand, sealCommand } from './seal.js'
-import { bidCommand, crankCommand, publishCommand, refundCommand, sellCommand, showCommand, verifyCommand } from './trade.js'
+import { bidCommand, crankCommand, publishCommand, refundCommand, sellCommand, showCommand, verifyCommand, waitCommand } from './trade.js'
 
 const HELP = `s2e: sell a finished work exactly once, to everyone.
 
@@ -17,6 +17,8 @@ For creators
                [--config <address>] [--keep-media]
   s2e open     <folder from seal> --wallet <keypair.json>
   s2e publish  <lot> --key-file <path> --wallet <keypair.json> [--give-it-away]
+  s2e wait     <lot> --key-file <path> --wallet <keypair.json>
+               stays running and publishes as soon as the hammer falls
 
 For everyone
   s2e show     <lot>
@@ -50,6 +52,7 @@ async function main(): Promise<void> {
         case 'seal': return sealCommand(values)
         case 'open': return void (await openCommand(first, values))
         case 'publish': return publishCommand(first, values)
+        case 'wait': return waitCommand(first, values)
         case 'show': return showCommand(first, values)
         case 'bid': return bidCommand(first, second, values)
         case 'sell': return sellCommand(first, values)

@@ -149,10 +149,9 @@ export async function openCommand(folder: string | undefined, values: Values): P
         args: {
             lotId: BigInt(plan.lotId), payout: address(plan.payout),
             manifestHash: hexToBytes(plan.manifestHash), keyRoot: hexToBytes(plan.keyRoot), cipherRoot: hexToBytes(plan.cipherRoot),
-            pieces: plan.pieces, pieceSize: plan.pieceSize, reserve, raisePercent: RAISE_PERCENT, graceSeconds: plan.graceSeconds,
+            pieces: plan.pieces, pieceSize: plan.pieceSize, quoteMint: address(plan.quoteMint), reserve, raisePercent: RAISE_PERCENT, graceSeconds: plan.graceSeconds,
         },
         previewFor: (index) => previewProof(lotBytes, plan.pieces, masterKey, index),
-        quoteMint: address(plan.quoteMint),
         terms: houseTerms(Number(reserve) / 10 ** plan.quoteDecimals, plan.quoteDecimals),
         ...(plan.config && { config: address(plan.config) as Address }),
         name: plan.name, symbol: plan.symbol, uri: plan.manifestUri,

@@ -55,6 +55,8 @@ const changes: [field: string, change: Change, code: number][] = [
     ['locked_vesting.cliff_unlock_amount', locked({ cliffUnlockAmount: 1n }), E.SOLD_TO_EVERYONE_ERROR__TERMS_VESTING],
     ['sqrt_start_price', ({ sqrtStartPrice }) => ({ sqrtStartPrice: sqrtStartPrice / 2n }), E.SOLD_TO_EVERYONE_ERROR__TERMS_STEEP_CURVE],
     ['migration_sqrt_price', ({ migrationSqrtPrice }) => ({ migrationSqrtPrice: migrationSqrtPrice * 2n }), E.SOLD_TO_EVERYONE_ERROR__TERMS_STEEP_CURVE],
+    ['curve', ({ curve }) => ({ curve: curve.map((point, i) => (i === 0 ? { ...point, sqrtPrice: point.sqrtPrice - 1n } : point)) }), E.SOLD_TO_EVERYONE_ERROR__TERMS_CURVE_SHAPE],
+    ['token_decimal', () => ({ tokenDecimal: 9 }), E.SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY],
     ['fixed_token_supply_flag', () => ({ fixedTokenSupplyFlag: 0 }), E.SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY],
     ['pre_migration_token_supply', ({ preMigrationTokenSupply }) => ({ preMigrationTokenSupply: preMigrationTokenSupply * 2n }), E.SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY],
     ['post_migration_token_supply', ({ postMigrationTokenSupply }) => ({ postMigrationTokenSupply: postMigrationTokenSupply - 1n }), E.SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY],

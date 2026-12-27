@@ -26,19 +26,19 @@ describe('committing', () => {
         chain = await Chain.start()
         bank = await Bank.open(chain)
     })
-    const good = { payout: DBC, manifestHash: newMasterKey(), keyRoot: newMasterKey(), cipherRoot: newMasterKey(), pieces: 64, pieceSize: 1024, reserve: 1n, raisePercent: 70, graceSeconds: 3600 }
+    const good = { payout: DBC, manifestHash: newMasterKey(), keyRoot: newMasterKey(), cipherRoot: newMasterKey(), pieces: 64, pieceSize: 1024, quoteMint: DBC, reserve: 1n, raisePercent: 70, graceSeconds: 3600 }
     const DAY = 86_400
     test.each([
         ['63 pieces', { pieces: 63 }, 'BAD_PIECE_COUNT'], ['513 pieces', { pieces: 513 }, 'BAD_PIECE_COUNT'],
         ['2 KiB pieces', { pieceSize: 2048 }, 'BAD_PIECE_SIZE'], ['no pieces', { pieceSize: 0 }, 'BAD_PIECE_SIZE'],
         ['59 minutes of grace', { graceSeconds: 3599 }, 'BAD_GRACE'], ['over 30 days of grace', { graceSeconds: 30 * DAY + 1 }, 'BAD_GRACE'],
-        ['no reserve', { reserve: 0n }, 'BAD_RESERVE'], ['no raise', { raisePercent: 0 }, 'BAD_RAISE'], ['all of it as raise', { raisePercent: 100 }, 'BAD_RAISE'],
+        ['no reserve', { reserve: 0n }, 'BAD_RESERVE'], ['no raise', { raisePercent: 0 }, 'BAD_RAISE'], ['a raise over 75 percent', { raisePercent: 76 }, 'BAD_RAISE'],
     ])('refuses %s', async (_, change, error) => {
         const { instructions } = await client.createLot({ creator: bank.authority, payer: bank.authority, args: { ...good, lotId: 1n, ...change } })
         await refuses(chain.send(instructions, bank.authority), code(error))
     })
     test('accepts the edges', async () => {
-        for (const [lotId, change] of [[1n, { pieces: 512, pieceSize: 65536, graceSeconds: 30 * DAY, raisePercent: 99 }], [2n, { raisePercent: 1 }]] as const) {
+        for (const [lotId, change] of [[1n, { pieces: 512, pieceSize: 65536, graceSeconds: 30 * DAY, raisePercent: 75 }], [2n, { raisePercent: 1 }]] as const) {
             const { instructions } = await client.createLot({ creator: bank.authority, payer: bank.authority, args: { ...good, lotId, ...change } })
             await chain.send(instructions, bank.authority)
         }

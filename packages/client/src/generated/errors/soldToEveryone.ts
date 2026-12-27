@@ -23,7 +23,7 @@ export const SOLD_TO_EVERYONE_ERROR__BAD_PIECE_SIZE = 0x1b59; // 7001
 export const SOLD_TO_EVERYONE_ERROR__BAD_GRACE = 0x1b5a; // 7002
 /** BadReserve: The reserve cannot be zero */
 export const SOLD_TO_EVERYONE_ERROR__BAD_RESERVE = 0x1b5b; // 7003
-/** BadRaise: The raise is 1 to 99 percent of the reserve */
+/** BadRaise: The raise is 1 to 75 percent of the reserve */
 export const SOLD_TO_EVERYONE_ERROR__BAD_RAISE = 0x1b5c; // 7004
 /** NotWaitingForDraw: This lot is not waiting for a draw */
 export const SOLD_TO_EVERYONE_ERROR__NOT_WAITING_FOR_DRAW = 0x1b5d; // 7005
@@ -47,70 +47,74 @@ export const SOLD_TO_EVERYONE_ERROR__POOL_CONFIG_MISMATCH = 0x1b65; // 7013
 export const SOLD_TO_EVERYONE_ERROR__POOL_ALREADY_TRADED = 0x1b66; // 7014
 /** WrongQuoteMint: The quote token does not match */
 export const SOLD_TO_EVERYONE_ERROR__WRONG_QUOTE_MINT = 0x1b67; // 7015
+/** QuoteMintCanFreeze: Somebody can freeze this quote token, and with it every refund */
+export const SOLD_TO_EVERYONE_ERROR__QUOTE_MINT_CAN_FREEZE = 0x1b68; // 7016
 /** TermsFeeClaimer: House terms: fees must be claimable only by the House */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_FEE_CLAIMER = 0x1b68; // 7016
+export const SOLD_TO_EVERYONE_ERROR__TERMS_FEE_CLAIMER = 0x1b69; // 7017
 /** TermsLeftoverReceiver: House terms: leftover tokens must go to the House */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_LEFTOVER_RECEIVER = 0x1b69; // 7017
+export const SOLD_TO_EVERYONE_ERROR__TERMS_LEFTOVER_RECEIVER = 0x1b6a; // 7018
 /** TermsBidFee: House terms: the bid fee is a flat 1 percent */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_BID_FEE = 0x1b6a; // 7018
+export const SOLD_TO_EVERYONE_ERROR__TERMS_BID_FEE = 0x1b6b; // 7019
 /** TermsDynamicFee: House terms: no dynamic fee */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_DYNAMIC_FEE = 0x1b6b; // 7019
+export const SOLD_TO_EVERYONE_ERROR__TERMS_DYNAMIC_FEE = 0x1b6c; // 7020
 /** TermsLiquidityVesting: House terms: no liquidity vesting */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_LIQUIDITY_VESTING = 0x1b6c; // 7020
+export const SOLD_TO_EVERYONE_ERROR__TERMS_LIQUIDITY_VESTING = 0x1b6d; // 7021
 /** TermsTransferFee: House terms: no token transfer fee */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_TRANSFER_FEE = 0x1b6d; // 7021
+export const SOLD_TO_EVERYONE_ERROR__TERMS_TRANSFER_FEE = 0x1b6e; // 7022
 /** TermsCollectFeeMode: House terms: fees are collected in the quote token */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_COLLECT_FEE_MODE = 0x1b6e; // 7022
+export const SOLD_TO_EVERYONE_ERROR__TERMS_COLLECT_FEE_MODE = 0x1b6f; // 7023
 /** TermsMigrationOption: House terms: the pool migrates to DAMM v2 */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_MIGRATION_OPTION = 0x1b6f; // 7023
+export const SOLD_TO_EVERYONE_ERROR__TERMS_MIGRATION_OPTION = 0x1b70; // 7024
 /** TermsTokenType: House terms: the lot token is a classic SPL token */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_TOKEN_TYPE = 0x1b70; // 7024
+export const SOLD_TO_EVERYONE_ERROR__TERMS_TOKEN_TYPE = 0x1b71; // 7025
 /** TermsLiquidity: House terms: all liquidity is the lot's, locked forever */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_LIQUIDITY = 0x1b71; // 7025
+export const SOLD_TO_EVERYONE_ERROR__TERMS_LIQUIDITY = 0x1b72; // 7026
 /** TermsMigrationFeeOption: House terms: customizable migration fee option */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_MIGRATION_FEE_OPTION = 0x1b72; // 7026
+export const SOLD_TO_EVERYONE_ERROR__TERMS_MIGRATION_FEE_OPTION = 0x1b73; // 7027
 /** TermsCreatorTradingFee: House terms: every trading fee belongs to the lot */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_TRADING_FEE = 0x1b73; // 7027
+export const SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_TRADING_FEE = 0x1b74; // 7028
 /** TermsTokenAuthority: House terms: the token's metadata is immutable */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_TOKEN_AUTHORITY = 0x1b74; // 7028
+export const SOLD_TO_EVERYONE_ERROR__TERMS_TOKEN_AUTHORITY = 0x1b75; // 7029
 /** TermsRaise: The raise percentage does not match the lot */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_RAISE = 0x1b75; // 7029
+export const SOLD_TO_EVERYONE_ERROR__TERMS_RAISE = 0x1b76; // 7030
 /** TermsCreatorRaiseShare: House terms: the whole raise belongs to the lot */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_RAISE_SHARE = 0x1b76; // 7030
+export const SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_RAISE_SHARE = 0x1b77; // 7031
 /** TermsReserve: The reserve does not match the lot */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_RESERVE = 0x1b77; // 7031
+export const SOLD_TO_EVERYONE_ERROR__TERMS_RESERVE = 0x1b78; // 7032
 /** TermsVesting: House terms: no token vesting */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_VESTING = 0x1b78; // 7032
+export const SOLD_TO_EVERYONE_ERROR__TERMS_VESTING = 0x1b79; // 7033
 /** TermsPoolFee: House terms: the pool fee after the sale is a flat 1 percent in the quote token */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_POOL_FEE = 0x1b79; // 7033
+export const SOLD_TO_EVERYONE_ERROR__TERMS_POOL_FEE = 0x1b7a; // 7034
 /** TermsFirstSwap: House terms: no discount for the first bid */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_FIRST_SWAP = 0x1b7a; // 7034
+export const SOLD_TO_EVERYONE_ERROR__TERMS_FIRST_SWAP = 0x1b7b; // 7035
 /** TermsCreationFee: House terms: no pool creation fee */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_CREATION_FEE = 0x1b7b; // 7035
+export const SOLD_TO_EVERYONE_ERROR__TERMS_CREATION_FEE = 0x1b7c; // 7036
 /** TermsSteepCurve: House terms: the price may not double between the first bid and the last */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_STEEP_CURVE = 0x1b7c; // 7036
-/** TermsSupply: House terms: the whole supply is either sold or pooled */
-export const SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY = 0x1b7d; // 7037
+export const SOLD_TO_EVERYONE_ERROR__TERMS_STEEP_CURVE = 0x1b7d; // 7037
+/** TermsCurveShape: House terms: the price rises in one even curve */
+export const SOLD_TO_EVERYONE_ERROR__TERMS_CURVE_SHAPE = 0x1b7e; // 7038
+/** TermsSupply: House terms: a billion tokens, all of them sold or pooled */
+export const SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY = 0x1b7f; // 7039
 /** NotOpen: Bidding never opened on this lot */
-export const SOLD_TO_EVERYONE_ERROR__NOT_OPEN = 0x1b7e; // 7038
+export const SOLD_TO_EVERYONE_ERROR__NOT_OPEN = 0x1b80; // 7040
 /** KeyAlreadyPublished: The key is already public */
-export const SOLD_TO_EVERYONE_ERROR__KEY_ALREADY_PUBLISHED = 0x1b7f; // 7039
+export const SOLD_TO_EVERYONE_ERROR__KEY_ALREADY_PUBLISHED = 0x1b81; // 7041
 /** WrongMasterKey: That is not the key that was committed */
-export const SOLD_TO_EVERYONE_ERROR__WRONG_MASTER_KEY = 0x1b80; // 7040
+export const SOLD_TO_EVERYONE_ERROR__WRONG_MASTER_KEY = 0x1b82; // 7042
 /** KeyNotPublished: No key, no money */
-export const SOLD_TO_EVERYONE_ERROR__KEY_NOT_PUBLISHED = 0x1b81; // 7041
+export const SOLD_TO_EVERYONE_ERROR__KEY_NOT_PUBLISHED = 0x1b83; // 7043
 /** ReserveNotMet: The reserve has not been met */
-export const SOLD_TO_EVERYONE_ERROR__RESERVE_NOT_MET = 0x1b82; // 7042
+export const SOLD_TO_EVERYONE_ERROR__RESERVE_NOT_MET = 0x1b84; // 7044
 /** GraceNotOver: The creator still has time to publish the key */
-export const SOLD_TO_EVERYONE_ERROR__GRACE_NOT_OVER = 0x1b83; // 7043
+export const SOLD_TO_EVERYONE_ERROR__GRACE_NOT_OVER = 0x1b85; // 7045
 /** LotDefaulted: This lot went to refunds */
-export const SOLD_TO_EVERYONE_ERROR__LOT_DEFAULTED = 0x1b84; // 7044
+export const SOLD_TO_EVERYONE_ERROR__LOT_DEFAULTED = 0x1b86; // 7046
 /** NotDefaulted: This lot is not paying refunds */
-export const SOLD_TO_EVERYONE_ERROR__NOT_DEFAULTED = 0x1b85; // 7045
+export const SOLD_TO_EVERYONE_ERROR__NOT_DEFAULTED = 0x1b87; // 7047
 /** RefundTooSmall: Too few tokens to be worth a refund */
-export const SOLD_TO_EVERYONE_ERROR__REFUND_TOO_SMALL = 0x1b86; // 7046
+export const SOLD_TO_EVERYONE_ERROR__REFUND_TOO_SMALL = 0x1b88; // 7048
 /** Overflow: Arithmetic overflow */
-export const SOLD_TO_EVERYONE_ERROR__OVERFLOW = 0x1b87; // 7047
+export const SOLD_TO_EVERYONE_ERROR__OVERFLOW = 0x1b89; // 7049
 
 export type SoldToEveryoneError =
   | typeof SOLD_TO_EVERYONE_ERROR__BAD_GRACE
@@ -134,6 +138,7 @@ export type SoldToEveryoneError =
   | typeof SOLD_TO_EVERYONE_ERROR__POOL_NOT_OWNED_BY_LOT
   | typeof SOLD_TO_EVERYONE_ERROR__PREVIEW_ALREADY_OPEN
   | typeof SOLD_TO_EVERYONE_ERROR__PREVIEWS_MISSING
+  | typeof SOLD_TO_EVERYONE_ERROR__QUOTE_MINT_CAN_FREEZE
   | typeof SOLD_TO_EVERYONE_ERROR__REFUND_TOO_SMALL
   | typeof SOLD_TO_EVERYONE_ERROR__RESERVE_NOT_MET
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_BID_FEE
@@ -141,6 +146,7 @@ export type SoldToEveryoneError =
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_CREATION_FEE
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_RAISE_SHARE
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_TRADING_FEE
+  | typeof SOLD_TO_EVERYONE_ERROR__TERMS_CURVE_SHAPE
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_DYNAMIC_FEE
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_FEE_CLAIMER
   | typeof SOLD_TO_EVERYONE_ERROR__TERMS_FIRST_SWAP
@@ -169,7 +175,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [SOLD_TO_EVERYONE_ERROR__BAD_GRACE]: `The grace period is 1 hour to 30 days`,
     [SOLD_TO_EVERYONE_ERROR__BAD_PIECE_COUNT]: `A lot has 64 to 512 pieces`,
     [SOLD_TO_EVERYONE_ERROR__BAD_PIECE_SIZE]: `Pieces are 1, 4, 16 or 64 KiB`,
-    [SOLD_TO_EVERYONE_ERROR__BAD_RAISE]: `The raise is 1 to 99 percent of the reserve`,
+    [SOLD_TO_EVERYONE_ERROR__BAD_RAISE]: `The raise is 1 to 75 percent of the reserve`,
     [SOLD_TO_EVERYONE_ERROR__BAD_RESERVE]: `The reserve cannot be zero`,
     [SOLD_TO_EVERYONE_ERROR__DRAW_TOO_EARLY]: `The slot that decides the draw has not passed yet`,
     [SOLD_TO_EVERYONE_ERROR__GRACE_NOT_OVER]: `The creator still has time to publish the key`,
@@ -187,6 +193,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [SOLD_TO_EVERYONE_ERROR__POOL_NOT_OWNED_BY_LOT]: `The pool does not belong to this lot`,
     [SOLD_TO_EVERYONE_ERROR__PREVIEW_ALREADY_OPEN]: `That preview is already open`,
     [SOLD_TO_EVERYONE_ERROR__PREVIEWS_MISSING]: `All ten previews must be open before bidding starts`,
+    [SOLD_TO_EVERYONE_ERROR__QUOTE_MINT_CAN_FREEZE]: `Somebody can freeze this quote token, and with it every refund`,
     [SOLD_TO_EVERYONE_ERROR__REFUND_TOO_SMALL]: `Too few tokens to be worth a refund`,
     [SOLD_TO_EVERYONE_ERROR__RESERVE_NOT_MET]: `The reserve has not been met`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_BID_FEE]: `House terms: the bid fee is a flat 1 percent`,
@@ -194,6 +201,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [SOLD_TO_EVERYONE_ERROR__TERMS_CREATION_FEE]: `House terms: no pool creation fee`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_RAISE_SHARE]: `House terms: the whole raise belongs to the lot`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_CREATOR_TRADING_FEE]: `House terms: every trading fee belongs to the lot`,
+    [SOLD_TO_EVERYONE_ERROR__TERMS_CURVE_SHAPE]: `House terms: the price rises in one even curve`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_DYNAMIC_FEE]: `House terms: no dynamic fee`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_FEE_CLAIMER]: `House terms: fees must be claimable only by the House`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_FIRST_SWAP]: `House terms: no discount for the first bid`,
@@ -206,7 +214,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [SOLD_TO_EVERYONE_ERROR__TERMS_RAISE]: `The raise percentage does not match the lot`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_RESERVE]: `The reserve does not match the lot`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_STEEP_CURVE]: `House terms: the price may not double between the first bid and the last`,
-    [SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY]: `House terms: the whole supply is either sold or pooled`,
+    [SOLD_TO_EVERYONE_ERROR__TERMS_SUPPLY]: `House terms: a billion tokens, all of them sold or pooled`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_TOKEN_AUTHORITY]: `House terms: the token's metadata is immutable`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_TOKEN_TYPE]: `House terms: the lot token is a classic SPL token`,
     [SOLD_TO_EVERYONE_ERROR__TERMS_TRANSFER_FEE]: `House terms: no token transfer fee`,

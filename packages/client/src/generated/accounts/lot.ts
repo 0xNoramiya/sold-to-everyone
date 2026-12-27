@@ -76,6 +76,8 @@ export type Lot = {
   cipherRoot: ReadonlyUint8Array;
   pieces: number;
   pieceSize: number;
+  /** The money this lot is sold for. Fixed at the start, because `reserve` means nothing without it. */
+  quoteMint: Address;
   /** The bids, in the quote token's smallest unit, at which the hammer falls. */
   reserve: bigint;
   /** The part of the reserve that is paid to the creator. The rest seeds the pool. */
@@ -90,7 +92,6 @@ export type Lot = {
   pool: Address;
   config: Address;
   baseMint: Address;
-  quoteMint: Address;
   status: Status;
   keyPublished: boolean;
   /** All zero until `key_published`. */
@@ -110,6 +111,8 @@ export type LotArgs = {
   cipherRoot: ReadonlyUint8Array;
   pieces: number;
   pieceSize: number;
+  /** The money this lot is sold for. Fixed at the start, because `reserve` means nothing without it. */
+  quoteMint: Address | HasAddress;
   /** The bids, in the quote token's smallest unit, at which the hammer falls. */
   reserve: number | bigint;
   /** The part of the reserve that is paid to the creator. The rest seeds the pool. */
@@ -124,7 +127,6 @@ export type LotArgs = {
   pool: Address | HasAddress;
   config: Address | HasAddress;
   baseMint: Address | HasAddress;
-  quoteMint: Address | HasAddress;
   status: StatusArgs;
   keyPublished: boolean;
   /** All zero until `key_published`. */
@@ -147,6 +149,7 @@ export function getLotEncoder(): FixedSizeEncoder<LotArgs> {
       ["cipherRoot", fixEncoderSize(getBytesEncoder(), 32)],
       ["pieces", getU16Encoder()],
       ["pieceSize", getU32Encoder()],
+      ["quoteMint", getAddressEncoder()],
       ["reserve", getU64Encoder()],
       ["raisePercent", getU8Encoder()],
       ["graceSeconds", getU32Encoder()],
@@ -161,7 +164,6 @@ export function getLotEncoder(): FixedSizeEncoder<LotArgs> {
       ["pool", getAddressEncoder()],
       ["config", getAddressEncoder()],
       ["baseMint", getAddressEncoder()],
-      ["quoteMint", getAddressEncoder()],
       ["status", getStatusEncoder()],
       ["keyPublished", getBooleanEncoder()],
       ["masterKey", fixEncoderSize(getBytesEncoder(), 32)],
@@ -185,6 +187,7 @@ export function getLotDecoder(): FixedSizeDecoder<Lot> {
     ["cipherRoot", fixDecoderSize(getBytesDecoder(), 32)],
     ["pieces", getU16Decoder()],
     ["pieceSize", getU32Decoder()],
+    ["quoteMint", getAddressDecoder()],
     ["reserve", getU64Decoder()],
     ["raisePercent", getU8Decoder()],
     ["graceSeconds", getU32Decoder()],
@@ -199,7 +202,6 @@ export function getLotDecoder(): FixedSizeDecoder<Lot> {
     ["pool", getAddressDecoder()],
     ["config", getAddressDecoder()],
     ["baseMint", getAddressDecoder()],
-    ["quoteMint", getAddressDecoder()],
     ["status", getStatusDecoder()],
     ["keyPublished", getBooleanDecoder()],
     ["masterKey", fixDecoderSize(getBytesDecoder(), 32)],

@@ -24,9 +24,9 @@ No instruction hands the creator role to anyone else. The program has no admin k
 2. [x] Client: generated from our IDL, plus one function per thing a person can do.
 3. [x] Sealer core: pack, split, encrypt, roots, proofs, previews.
 4. [x] Tests from the brief: lifecycle, money rules, one test per config field, attacks, random sequences.
-5. [ ] Sealer command line tool.
+5. [x] Sealer command line tool.
 6. [ ] Verifier: library, command line tool and a page that runs from a file.
-7. [ ] Docs: format, security review, mainnet gaps, readme.
+7. [x] Docs: format, security review, mainnet gaps, readme.
 8. [ ] Website: the room, lot page, practice lot, consign, verify, how it works.
 9. [ ] Browser tests on a local validator, on a phone-sized screen.
 10. [ ] Devnet: deploy, one sale, one default with refunds.
@@ -59,6 +59,13 @@ The brief lists what `open_bidding` must check in the Meteora config. These hole
 - The price may not double between the first bid and the last. The house curve rises 1.87 times.
 - Nearly all of the supply has to be on the curve or in the pool. Otherwise a creator could hold back tokens and claim refunds with them.
 - Bidding cannot open on a lot whose key is already public.
+
+An attack review then found four more, all with working exploits. `SECURITY.md` has the details:
+
+- The quote token may not have a freeze authority. This rules out USDC, which a mainnet version would have to decide about.
+- The curve must be one even segment.
+- The raise is at most 75 percent, not 99.
+- Every lot has exactly a billion tokens.
 
 ## Choices
 

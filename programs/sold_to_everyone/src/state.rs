@@ -30,6 +30,8 @@ pub struct Lot {
     pub cipher_root: [u8; 32],
     pub pieces: u16,
     pub piece_size: u32,
+    /// The money this lot is sold for. Fixed at the start, because `reserve` means nothing without it.
+    pub quote_mint: Pubkey,
     /// The bids, in the quote token's smallest unit, at which the hammer falls.
     pub reserve: u64,
     /// The part of the reserve that is paid to the creator. The rest seeds the pool.
@@ -44,7 +46,6 @@ pub struct Lot {
     pub pool: Pubkey,
     pub config: Pubkey,
     pub base_mint: Pubkey,
-    pub quote_mint: Pubkey,
     pub status: Status,
     pub key_published: bool,
     /// All zero until `key_published`.

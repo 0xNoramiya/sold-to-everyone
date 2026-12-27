@@ -146,10 +146,10 @@ if (!isDone('open bidding')) {
         run: s2e.runWith(rpc, creator, ({ name }, signature) => record(name === 'open previews' ? `open previews, part ${++previews}` : name, signature), commitment),
         args: {
             lotId, payout: creator.address, manifestHash: hexToBytes(sealed.manifestHash), keyRoot: hexToBytes(sealed.keyRoot), cipherRoot: hexToBytes(sealed.cipherRoot),
-            pieces: sealed.pieces, pieceSize: sealed.pieceSize, reserve, raisePercent: s2e.RAISE_PERCENT, graceSeconds: 3600,
+            pieces: sealed.pieces, pieceSize: sealed.pieceSize, quoteMint: mint.address, reserve, raisePercent: s2e.RAISE_PERCENT, graceSeconds: 3600,
         },
         previewFor: (index) => previewProof(lotBytes, sealed.pieces, masterKey, index),
-        quoteMint: mint.address, terms: s2e.houseTerms(Number(values.reserve)), name: 'Rehearsal lot', symbol: 'LOT', uri: sealed.uri,
+        terms: s2e.houseTerms(Number(values.reserve)), name: 'Rehearsal lot', symbol: 'LOT', uri: sealed.uri,
     })
 }
 const look = async () => (await s2e.readLot(rpc, lot, commitment))!

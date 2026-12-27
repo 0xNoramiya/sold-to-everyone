@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import {
-    bid, claimRefund, COMPUTE, dueSteps, outcomesOf, publishAndCollect, publishKey, readLot, runWith, sellBack, send, shouldPublish, Status, tokenAccount, type LotView,
+    bid, claimRefund, COMPUTE, dueSteps, outcomesOf, publishAndCollect, publishKey, quoteBid, quoteSell, readLot, runWith, sellBack, send, shouldPublish, Status, tokenAccount, type LotView,
 } from '@sold-to-everyone/client'
 import { loadMasterKey } from '@sold-to-everyone/sealer/node'
 import { folderStorage } from '@sold-to-everyone/sealer/node'
@@ -39,7 +39,7 @@ export async function showCommand(lot: string | undefined, values: Values): Prom
     if (!curve) return
     const terms = outcomesOf(curve.config)
     console.log(`Bid so far: ${quote(curve.pool.quoteReserve, decimals)}`)
-    if (deadline) console.log(`The creator has until ${new Date(Number(deadline) * 1000).toISOString()}`)
+    if (deadline && stage === 'sold') console.log(`The creator has until ${new Date(Number(deadline) * 1000).toISOString()}`)
     console.log(`Of every 100 bid: ${terms.raisePercent} go to the creator. If every bidder sold at once after the hammer, they would get back about ${terms.recoverAfterHammer.toFixed(0)}.`)
 }
 
@@ -51,18 +51,24 @@ export async function bidCommand(lot: string | undefined, amount: string | undef
     console.log(`Until the hammer falls you can sell back at the current price, minus ${terms.bidFeePercent}%.
 After it falls, ${terms.raisePercent}% goes to the creator. If every bidder sold at once, they would get back about ${terms.recoverAfterHammer.toFixed(0)} of every 100.
 You are not buying a copy. You are making sure everyone gets one.`)
+    const size = units(amount ?? '', decimalsOf(values))
+    const { spent, minimumTokens } = quoteBid(rpc, curve, size)
+    if (spent < size) console.log(`The lot only needs ${quote(spent, decimalsOf(values))} more, so that is all it will take.`)
     await confirm(`Bid ${amount}?`, values)
-    const instructions = await bid(rpc, { pool: state.pool, bidder, amount: units(amount ?? '', decimalsOf(values)), minimumTokens: 0n })
+    const instructions = await bid(rpc, { pool: state.pool, bidder, amount: size, minimumTokens })
     console.log(cluster.explorer('tx', await send(rpc, instructions, bidder, COMPUTE.bid)))
 }
 
 export async function sellCommand(lot: string | undefined, values: Values): Promise<void> {
     const { cluster, rpc } = connect(values)
     const bidder = await loadWallet(need(values, 'wallet'))
-    const { lot: state } = await openCurve(rpc, lotFrom(lot))
+    const { lot: state, curve, stage } = await openCurve(rpc, lotFrom(lot))
+    if (stage !== 'bidding') throw new Usage('The hammer has fallen, so the curve is closed. Tokens can be sold in the trading pool, or claimed as refunds if the lot defaults.')
     const tokens = await holding(rpc, bidder.address, state.baseMint)
     if (tokens === 0n) throw new Usage('This wallet holds nothing of this lot.')
-    const instructions = await sellBack(rpc, { pool: state.pool, bidder, tokens, minimumQuote: 0n })
+    const { back, minimumBack } = quoteSell(rpc, curve, tokens)
+    await confirm(`Sell back for about ${quote(back, decimalsOf(values))}?`, values)
+    const instructions = await sellBack(rpc, { pool: state.pool, bidder, tokens, minimumQuote: minimumBack })
     console.log(cluster.explorer('tx', await send(rpc, instructions, bidder, COMPUTE.bid)))
 }
 
@@ -89,6 +95,42 @@ export async function publishCommand(lot: string | undefined, values: Values): P
         ? await send(rpc, await publishAndCollect(view.address, view.lot, payer, masterKey), payer, COMPUTE.publishAndCollect)
         : await send(rpc, publishKey(view.address, masterKey), payer, COMPUTE.publishAndCollect)
     console.log(`Sold to everyone.\n${cluster.explorer('tx', signature)}`)
+}
+
+/**
+ * Watches a lot and publishes its key when the hammer falls. It runs on the creator's own
+ * computer, so the key goes nowhere before that moment.
+ */
+export async function waitCommand(lot: string | undefined, values: Values): Promise<void> {
+    const { cluster, rpc } = connect(values)
+    const payer = await loadWallet(need(values, 'wallet'))
+    const masterKey = loadMasterKey(need(values, 'key-file'), lot)
+    const address = lotFrom(lot)
+    await find(rpc, address)
+    await confirm('When the hammer falls this publishes the key without asking again. That cannot be undone.', values)
+    let said = ''
+    for (;;) {
+        // One bad answer from the RPC must not end a watch that may last for days.
+        const view = await readLot(rpc, address, 'finalized').catch((error: unknown) => void console.error(`RPC: ${String(error)}`))
+        if (view) {
+            const { ok, reason } = shouldPublish(view, BigInt(Math.floor(Date.now() / 1000)))
+            if (ok) {
+                try {
+                    const signature = await send(rpc, await publishAndCollect(address, view.lot, payer, masterKey), payer, COMPUTE.publishAndCollect)
+                    console.log(`Sold to everyone.\n${cluster.explorer('tx', signature)}`)
+                    return await crankCommand(lot, values)
+                } catch (error) {
+                    console.error(`Could not publish yet, trying again: ${String(error)}`)
+                }
+            } else if (view.stage === 'sold' || view.stage === 'free' || view.stage === 'defaulted' || view.stage === 'void') {
+                throw new Usage(reason)
+            }
+            const now = view.curve ? `${quote(view.curve.pool.quoteReserve, decimalsOf(values))} of ${quote(view.lot.reserve, decimalsOf(values))}` : view.stage
+            if (now !== said) console.log(`${new Date().toISOString()} ${now}`)
+            said = now
+        }
+        await new Promise((resolve) => setTimeout(resolve, 5000))
+    }
 }
 
 export async function crankCommand(lot: string | undefined, values: Values): Promise<void> {

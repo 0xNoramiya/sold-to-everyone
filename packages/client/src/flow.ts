@@ -60,10 +60,9 @@ export type OpenLotInput = {
     run: Run
     creator: TransactionSigner
     payer: TransactionSigner
-    args: CreateLotInstructionDataArgs
+    args: CreateLotInstructionDataArgs & { quoteMint: Address }
     /** Gives the key and proof for a drawn piece. The master key stays with the caller. */
     previewFor: (index: number) => actions.PreviewProof
-    quoteMint: Address
     terms: ConfigParameters
     /** A config that is already on the chain with exactly these terms. */
     config?: Address
@@ -110,14 +109,14 @@ export async function openLot(input: OpenLotInput): Promise<LotView> {
         let config = input.config
         if (!config) {
             const signer = await generateKeyPairSigner()
-            const instructions = await actions.createConfig(rpc, { config: signer, payer, quoteMint: input.quoteMint, terms: input.terms })
+            const instructions = await actions.createConfig(rpc, { config: signer, payer, quoteMint: args.quoteMint, terms: input.terms })
             await run({ name: 'create config', instructions, units: actions.COMPUTE.createConfig })
             config = signer.address
         }
         const { instructions } = await actions.openBidding(rpc, {
             creator, payer, lot: address, config,
             baseMint: await generateKeyPairSigner(),
-            quoteMint: input.quoteMint,
+            quoteMint: args.quoteMint,
             name: input.name, symbol: input.symbol, uri: input.uri,
         })
         await run({ name: 'open bidding', instructions, units: actions.COMPUTE.openBidding })

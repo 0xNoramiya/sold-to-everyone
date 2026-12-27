@@ -13,7 +13,7 @@ pub enum LotError {
     BadGrace,
     #[msg("The reserve cannot be zero")]
     BadReserve,
-    #[msg("The raise is 1 to 99 percent of the reserve")]
+    #[msg("The raise is 1 to 75 percent of the reserve")]
     BadRaise,
 
     #[msg("This lot is not waiting for a draw")]
@@ -39,6 +39,8 @@ pub enum LotError {
     PoolAlreadyTraded,
     #[msg("The quote token does not match")]
     WrongQuoteMint,
+    #[msg("Somebody can freeze this quote token, and with it every refund")]
+    QuoteMintCanFreeze,
 
     #[msg("House terms: fees must be claimable only by the House")]
     TermsFeeClaimer,
@@ -82,7 +84,9 @@ pub enum LotError {
     TermsCreationFee,
     #[msg("House terms: the price may not double between the first bid and the last")]
     TermsSteepCurve,
-    #[msg("House terms: the whole supply is either sold or pooled")]
+    #[msg("House terms: the price rises in one even curve")]
+    TermsCurveShape,
+    #[msg("House terms: a billion tokens, all of them sold or pooled")]
     TermsSupply,
 
     #[msg("Bidding never opened on this lot")]

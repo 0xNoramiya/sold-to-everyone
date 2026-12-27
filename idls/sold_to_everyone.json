@@ -1159,7 +1159,7 @@
     {
       "code": 7004,
       "name": "BadRaise",
-      "msg": "The raise is 1 to 99 percent of the reserve"
+      "msg": "The raise is 1 to 75 percent of the reserve"
     },
     {
       "code": 7005,
@@ -1218,161 +1218,171 @@
     },
     {
       "code": 7016,
+      "name": "QuoteMintCanFreeze",
+      "msg": "Somebody can freeze this quote token, and with it every refund"
+    },
+    {
+      "code": 7017,
       "name": "TermsFeeClaimer",
       "msg": "House terms: fees must be claimable only by the House"
     },
     {
-      "code": 7017,
+      "code": 7018,
       "name": "TermsLeftoverReceiver",
       "msg": "House terms: leftover tokens must go to the House"
     },
     {
-      "code": 7018,
+      "code": 7019,
       "name": "TermsBidFee",
       "msg": "House terms: the bid fee is a flat 1 percent"
     },
     {
-      "code": 7019,
+      "code": 7020,
       "name": "TermsDynamicFee",
       "msg": "House terms: no dynamic fee"
     },
     {
-      "code": 7020,
+      "code": 7021,
       "name": "TermsLiquidityVesting",
       "msg": "House terms: no liquidity vesting"
     },
     {
-      "code": 7021,
+      "code": 7022,
       "name": "TermsTransferFee",
       "msg": "House terms: no token transfer fee"
     },
     {
-      "code": 7022,
+      "code": 7023,
       "name": "TermsCollectFeeMode",
       "msg": "House terms: fees are collected in the quote token"
     },
     {
-      "code": 7023,
+      "code": 7024,
       "name": "TermsMigrationOption",
       "msg": "House terms: the pool migrates to DAMM v2"
     },
     {
-      "code": 7024,
+      "code": 7025,
       "name": "TermsTokenType",
       "msg": "House terms: the lot token is a classic SPL token"
     },
     {
-      "code": 7025,
+      "code": 7026,
       "name": "TermsLiquidity",
       "msg": "House terms: all liquidity is the lot's, locked forever"
     },
     {
-      "code": 7026,
+      "code": 7027,
       "name": "TermsMigrationFeeOption",
       "msg": "House terms: customizable migration fee option"
     },
     {
-      "code": 7027,
+      "code": 7028,
       "name": "TermsCreatorTradingFee",
       "msg": "House terms: every trading fee belongs to the lot"
     },
     {
-      "code": 7028,
+      "code": 7029,
       "name": "TermsTokenAuthority",
       "msg": "House terms: the token's metadata is immutable"
     },
     {
-      "code": 7029,
+      "code": 7030,
       "name": "TermsRaise",
       "msg": "The raise percentage does not match the lot"
     },
     {
-      "code": 7030,
+      "code": 7031,
       "name": "TermsCreatorRaiseShare",
       "msg": "House terms: the whole raise belongs to the lot"
     },
     {
-      "code": 7031,
+      "code": 7032,
       "name": "TermsReserve",
       "msg": "The reserve does not match the lot"
     },
     {
-      "code": 7032,
+      "code": 7033,
       "name": "TermsVesting",
       "msg": "House terms: no token vesting"
     },
     {
-      "code": 7033,
+      "code": 7034,
       "name": "TermsPoolFee",
       "msg": "House terms: the pool fee after the sale is a flat 1 percent in the quote token"
     },
     {
-      "code": 7034,
+      "code": 7035,
       "name": "TermsFirstSwap",
       "msg": "House terms: no discount for the first bid"
     },
     {
-      "code": 7035,
+      "code": 7036,
       "name": "TermsCreationFee",
       "msg": "House terms: no pool creation fee"
     },
     {
-      "code": 7036,
+      "code": 7037,
       "name": "TermsSteepCurve",
       "msg": "House terms: the price may not double between the first bid and the last"
     },
     {
-      "code": 7037,
-      "name": "TermsSupply",
-      "msg": "House terms: the whole supply is either sold or pooled"
+      "code": 7038,
+      "name": "TermsCurveShape",
+      "msg": "House terms: the price rises in one even curve"
     },
     {
-      "code": 7038,
+      "code": 7039,
+      "name": "TermsSupply",
+      "msg": "House terms: a billion tokens, all of them sold or pooled"
+    },
+    {
+      "code": 7040,
       "name": "NotOpen",
       "msg": "Bidding never opened on this lot"
     },
     {
-      "code": 7039,
+      "code": 7041,
       "name": "KeyAlreadyPublished",
       "msg": "The key is already public"
     },
     {
-      "code": 7040,
+      "code": 7042,
       "name": "WrongMasterKey",
       "msg": "That is not the key that was committed"
     },
     {
-      "code": 7041,
+      "code": 7043,
       "name": "KeyNotPublished",
       "msg": "No key, no money"
     },
     {
-      "code": 7042,
+      "code": 7044,
       "name": "ReserveNotMet",
       "msg": "The reserve has not been met"
     },
     {
-      "code": 7043,
+      "code": 7045,
       "name": "GraceNotOver",
       "msg": "The creator still has time to publish the key"
     },
     {
-      "code": 7044,
+      "code": 7046,
       "name": "LotDefaulted",
       "msg": "This lot went to refunds"
     },
     {
-      "code": 7045,
+      "code": 7047,
       "name": "NotDefaulted",
       "msg": "This lot is not paying refunds"
     },
     {
-      "code": 7046,
+      "code": 7048,
       "name": "RefundTooSmall",
       "msg": "Too few tokens to be worth a refund"
     },
     {
-      "code": 7047,
+      "code": 7049,
       "name": "Overflow",
       "msg": "Arithmetic overflow"
     }
@@ -1486,6 +1496,10 @@
           {
             "name": "piece_size",
             "type": "u32"
+          },
+          {
+            "name": "quote_mint",
+            "type": "pubkey"
           },
           {
             "name": "reserve",
@@ -1790,6 +1804,13 @@
             "type": "u32"
           },
           {
+            "name": "quote_mint",
+            "docs": [
+              "The money this lot is sold for. Fixed at the start, because `reserve` means nothing without it."
+            ],
+            "type": "pubkey"
+          },
+          {
             "name": "reserve",
             "docs": [
               "The bids, in the quote token's smallest unit, at which the hammer falls."
@@ -1855,10 +1876,6 @@
           },
           {
             "name": "base_mint",
-            "type": "pubkey"
-          },
-          {
-            "name": "quote_mint",
             "type": "pubkey"
           },
           {

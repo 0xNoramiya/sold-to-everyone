@@ -98,6 +98,7 @@ export type CreateLotInstructionData = {
   cipherRoot: ReadonlyUint8Array;
   pieces: number;
   pieceSize: number;
+  quoteMint: Address;
   reserve: bigint;
   raisePercent: number;
   graceSeconds: number;
@@ -111,6 +112,7 @@ export type CreateLotInstructionDataArgs = {
   cipherRoot: ReadonlyUint8Array;
   pieces: number;
   pieceSize: number;
+  quoteMint: Address | HasAddress;
   reserve: number | bigint;
   raisePercent: number;
   graceSeconds: number;
@@ -127,6 +129,7 @@ export function getCreateLotInstructionDataEncoder(): FixedSizeEncoder<CreateLot
       ["cipherRoot", fixEncoderSize(getBytesEncoder(), 32)],
       ["pieces", getU16Encoder()],
       ["pieceSize", getU32Encoder()],
+      ["quoteMint", getAddressEncoder()],
       ["reserve", getU64Encoder()],
       ["raisePercent", getU8Encoder()],
       ["graceSeconds", getU32Encoder()],
@@ -145,6 +148,7 @@ export function getCreateLotInstructionDataDecoder(): FixedSizeDecoder<CreateLot
     ["cipherRoot", fixDecoderSize(getBytesDecoder(), 32)],
     ["pieces", getU16Decoder()],
     ["pieceSize", getU32Decoder()],
+    ["quoteMint", getAddressDecoder()],
     ["reserve", getU64Decoder()],
     ["raisePercent", getU8Decoder()],
     ["graceSeconds", getU32Decoder()],
@@ -179,6 +183,7 @@ export type CreateLotInput<
   cipherRoot: CreateLotInstructionDataArgs["cipherRoot"];
   pieces: CreateLotInstructionDataArgs["pieces"];
   pieceSize: CreateLotInstructionDataArgs["pieceSize"];
+  quoteMint: CreateLotInstructionDataArgs["quoteMint"];
   reserve: CreateLotInstructionDataArgs["reserve"];
   raisePercent: CreateLotInstructionDataArgs["raisePercent"];
   graceSeconds: CreateLotInstructionDataArgs["graceSeconds"];

@@ -14,6 +14,9 @@ use crate::{
 const SLOT_HASHES: Pubkey = pubkey!("SysvarS1otHashes111111111111111111111111111");
 const HOUR: u32 = 60 * 60;
 const DAY: u32 = 24 * HOUR;
+/// Refunds are paid per token. If the raise were more than about 80 percent, whoever bought
+/// first could come out ahead in a default, and a creator can always be first.
+const MAX_RAISE_PERCENT: u8 = 75;
 
 #[derive(AnchorSerialize, AnchorDeserialize)]
 pub struct CreateLotArgs {
@@ -24,6 +27,7 @@ pub struct CreateLotArgs {
     pub cipher_root: [u8; 32],
     pub pieces: u16,
     pub piece_size: u32,
+    pub quote_mint: Pubkey,
     pub reserve: u64,
     pub raise_percent: u8,
     pub grace_seconds: u32,
@@ -54,7 +58,7 @@ pub fn create_lot(ctx: Context<CreateLot>, args: CreateLotArgs) -> Result<()> {
     );
     require!((HOUR..=30 * DAY).contains(&args.grace_seconds), LotError::BadGrace);
     require!(args.reserve > 0, LotError::BadReserve);
-    require!((1..=99).contains(&args.raise_percent), LotError::BadRaise);
+    require!((1..=MAX_RAISE_PERCENT).contains(&args.raise_percent), LotError::BadRaise);
 
     let commit_slot = Clock::get()?.slot;
     let target_slot = commit_slot.checked_add(DRAW_DELAY).ok_or(LotError::Overflow)?;
@@ -67,6 +71,7 @@ pub fn create_lot(ctx: Context<CreateLot>, args: CreateLotArgs) -> Result<()> {
         cipher_root: args.cipher_root,
         pieces: args.pieces,
         piece_size: args.piece_size,
+        quote_mint: args.quote_mint,
         reserve: args.reserve,
         raise_percent: args.raise_percent,
         grace_seconds: args.grace_seconds,
@@ -78,7 +83,6 @@ pub fn create_lot(ctx: Context<CreateLot>, args: CreateLotArgs) -> Result<()> {
         pool: Pubkey::default(),
         config: Pubkey::default(),
         base_mint: Pubkey::default(),
-        quote_mint: Pubkey::default(),
         status: Status::Committed,
         key_published: false,
         master_key: [0; 32],
@@ -159,6 +163,7 @@ pub struct OpenBidding<'info> {
     pub pool: AccountLoader<'info, VirtualPool>,
     pub config: AccountLoader<'info, PoolConfig>,
     /// `Account<Mint>` only accepts mints owned by the classic SPL Token program.
+    #[account(address = lot.quote_mint @ LotError::WrongQuoteMint)]
     pub quote_mint: Box<Account<'info, Mint>>,
     /// CHECK: only its address matters. No instruction here can sign for it.
     #[account(seeds = [HOUSE_SEED], bump)]
@@ -183,13 +188,14 @@ pub fn open_bidding(ctx: Context<OpenBidding>) -> Result<()> {
     );
 
     let config = ctx.accounts.config.load()?;
-    require_keys_eq!(config.quote_mint, ctx.accounts.quote_mint.key(), LotError::WrongQuoteMint);
+    require_keys_eq!(config.quote_mint, lot.quote_mint, LotError::WrongQuoteMint);
+    // Whoever can freeze the money can freeze the vault, and then no default ever goes through.
+    require!(ctx.accounts.quote_mint.freeze_authority.is_none(), LotError::QuoteMintCanFreeze);
     terms::check(&config, lot, &ctx.accounts.house.key())?;
 
     lot.pool = ctx.accounts.pool.key();
     lot.config = ctx.accounts.config.key();
     lot.base_mint = pool.base_mint;
-    lot.quote_mint = config.quote_mint;
     lot.status = Status::Open;
     emit!(BiddingOpened { lot: lot_key, pool: lot.pool, reserve: lot.reserve });
     Ok(())

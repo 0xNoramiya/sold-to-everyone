@@ -17,6 +17,9 @@ const FLAT_SCHEDULE: u8 = 0;
 
 /// `1.4 * 1.4 = 1.96`, so the last price is less than twice the first.
 const MAX_SQRT_PRICE_RISE_PERCENT: u128 = 140;
+/// Every lot has a billion tokens. With a handful, a bid could be too small to buy even one.
+const TOKEN_DECIMALS: u8 = 6;
+const TOKEN_SUPPLY: u64 = 1_000_000_000 * 10u64.pow(TOKEN_DECIMALS as u32);
 /// Tokens that are neither sold nor pooled would water down refunds.
 const MIN_SUPPLY_IN_PLAY_PERCENT: u128 = 99;
 
@@ -91,12 +94,20 @@ pub fn check(config: &PoolConfig, lot: &Lot, house: &Pubkey) -> Result<()> {
         last_price * 100 <= first_price * MAX_SQRT_PRICE_RISE_PERCENT,
         LotError::TermsSteepCurve
     );
-    let supply = u128::from(config.pre_migration_token_supply);
+    // One segment from the first price to the last. With several, a creator could sell half
+    // the tokens cheap and half dear, take the cheap half, and sell it back to the room.
+    require!(config.curve[0].sqrt_price >= last_price, LotError::TermsCurveShape);
+
+    require!(
+        config.token_decimal == TOKEN_DECIMALS
+            && config.pre_migration_token_supply == TOKEN_SUPPLY
+            && config.post_migration_token_supply == TOKEN_SUPPLY,
+        LotError::TermsSupply
+    );
     let in_play = u128::from(config.swap_base_amount) + u128::from(config.migration_base_threshold);
     require!(
         config.fixed_token_supply_flag == 1
-            && config.pre_migration_token_supply == config.post_migration_token_supply
-            && in_play * 100 >= supply * MIN_SUPPLY_IN_PLAY_PERCENT,
+            && in_play * 100 >= u128::from(TOKEN_SUPPLY) * MIN_SUPPLY_IN_PLAY_PERCENT,
         LotError::TermsSupply
     );
     Ok(())

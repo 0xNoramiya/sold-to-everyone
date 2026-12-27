@@ -111,7 +111,7 @@ export async function balanceOf(chain: Chain, owner: Address, mint: Address): Pr
 export const amountIn = (chain: Chain, account: Address): bigint => getTokenDecoder().decode(chain.data(account)).amount
 export const supplyOf = (chain: Chain, mint: Address): bigint => getMintDecoder().decode(chain.data(mint)).supply
 
-type Options = { reserve?: number; grace?: number; payout?: Address; terms?: ConfigParameters; files?: WorkFile[]; raisePercent?: number; tamper?: (lot: Uint8Array, pieces: number) => Uint8Array }
+type Options = { reserve?: number; grace?: number; payout?: Address; terms?: ConfigParameters; files?: WorkFile[]; raisePercent?: number; quoteMint?: Address; tamper?: (lot: Uint8Array, pieces: number) => Uint8Array }
 
 /** Drives one lot through its life. Each step is one or more real transactions. */
 export class TestLot {
@@ -155,6 +155,7 @@ export class TestLot {
                 cipherRoot: sealed.cipherRoot,
                 pieces: sealed.pieces,
                 pieceSize: sealed.pieceSize,
+                quoteMint: options.quoteMint ?? bank.mint,
                 reserve: BigInt(Math.round((options.reserve ?? 100) * 1e9)),
                 raisePercent: options.raisePercent ?? 70,
                 graceSeconds: options.grace ?? 3600,
@@ -216,7 +217,7 @@ export class TestLot {
 
     async createConfig(terms = this.options.terms ?? houseTerms(this.options.reserve ?? 100)): Promise<Address> {
         const config = await generateKeyPairSigner()
-        const instructions = await createConfig(this.chain.rpc, { config, payer: this.creator, quoteMint: this.bank.mint, terms })
+        const instructions = await createConfig(this.chain.rpc, { config, payer: this.creator, quoteMint: this.state.quoteMint, terms })
         this.lastSent = await this.chain.send(instructions, this.creator)
         return config.address
     }
@@ -229,7 +230,7 @@ export class TestLot {
             lot: this.address,
             baseMint,
             config,
-            quoteMint: this.bank.mint,
+            quoteMint: this.state.quoteMint,
             name: 'Lot 001: Sold to Everyone',
             symbol: 'LOT001',
             uri: 'ar://AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
