@@ -16,8 +16,9 @@ cat > "$accounts/authority.json" <<'JSON'
   "owner": "11111111111111111111111111111111", "executable": false, "rentEpoch": 0, "space": 0 } }
 JSON
 
-# 16 ticks make a slot of 100 ms, so tests do not wait for the clock.
-exec solana-test-validator --reset --quiet --ticks-per-slot 16 --ledger "$ledger" \
+# 16 ticks make a slot of 100 ms, so tests do not wait for the clock. Without a larger limit the
+# validator forgets transactions after a few minutes.
+exec solana-test-validator --reset --quiet --ticks-per-slot 16 --limit-ledger-size 2000000 --ledger "$ledger" \
     --upgradeable-program ATkEztJrUo2dMYDFUA72FdVPvNcsq5ffUUcQaG7fHYir target/deploy/sold_to_everyone.so "$upgrade_authority" \
     --bpf-program dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN "$fixtures/dbc.so" \
     --bpf-program cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG "$fixtures/damm_v2.so" \
