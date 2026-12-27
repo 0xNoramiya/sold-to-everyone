@@ -1,0 +1,2565 @@
+{
+  "address": "ATkEztJrUo2dMYDFUA72FdVPvNcsq5ffUUcQaG7fHYir",
+  "metadata": {
+    "name": "sold_to_everyone",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Things sold exactly once, to everyone"
+  },
+  "instructions": [
+    {
+      "name": "claim_refund",
+      "docs": [
+        "Any holder: burn lot tokens for a share of the refund vault."
+      ],
+      "discriminator": [
+        15,
+        16,
+        30,
+        161,
+        255,
+        228,
+        97,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "holder",
+          "signer": true
+        },
+        {
+          "name": "lot"
+        },
+        {
+          "name": "base_mint",
+          "writable": true
+        },
+        {
+          "name": "holder_base",
+          "writable": true
+        },
+        {
+          "name": "holder_quote",
+          "writable": true
+        },
+        {
+          "name": "refund_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  117,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lot"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "collect_bid_fees",
+      "docs": [
+        "Anyone: pay bidding fees and any surplus to the creator. Needs the key."
+      ],
+      "discriminator": [
+        229,
+        16,
+        147,
+        27,
+        180,
+        175,
+        118,
+        174
+      ],
+      "accounts": [
+        {
+          "name": "lot"
+        },
+        {
+          "name": "payout"
+        },
+        {
+          "name": "payout_token",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "payout"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "curve.quote_mint",
+                "account": "Curve"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "curve",
+          "accounts": [
+            {
+              "name": "pool",
+              "writable": true
+            },
+            {
+              "name": "config"
+            },
+            {
+              "name": "quote_mint"
+            },
+            {
+              "name": "quote_vault",
+              "writable": true
+            },
+            {
+              "name": "pool_authority"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dbc_program",
+              "address": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN"
+            },
+            {
+              "name": "token_program",
+              "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            }
+          ]
+        },
+        {
+          "name": "base",
+          "accounts": [
+            {
+              "name": "base_mint"
+            },
+            {
+              "name": "base_vault",
+              "writable": true
+            },
+            {
+              "name": "any_base_account",
+              "docs": [
+                "Any account for the lot token. The program asks for zero tokens, so nothing lands here."
+              ],
+              "writable": true
+            }
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "collect_pool_fees",
+      "docs": [
+        "Anyone: pay trading fees earned after the sale to the creator. Needs the key."
+      ],
+      "discriminator": [
+        145,
+        113,
+        45,
+        27,
+        77,
+        181,
+        241,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "lot"
+        },
+        {
+          "name": "payout"
+        },
+        {
+          "name": "payout_base_token",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "payout"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "base_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "payout_token",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "payout"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "quote_mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "base_mint"
+        },
+        {
+          "name": "quote_mint"
+        },
+        {
+          "name": "damm_pool"
+        },
+        {
+          "name": "position",
+          "docs": [
+            "the lot, signed."
+          ],
+          "writable": true
+        },
+        {
+          "name": "position_nft_account"
+        },
+        {
+          "name": "token_a_vault",
+          "writable": true
+        },
+        {
+          "name": "token_b_vault",
+          "writable": true
+        },
+        {
+          "name": "damm_pool_authority"
+        },
+        {
+          "name": "damm_event_authority"
+        },
+        {
+          "name": "damm_program",
+          "address": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "collect_raise",
+      "docs": [
+        "Anyone: pay the raise to the creator. Needs the key and the reserve."
+      ],
+      "discriminator": [
+        30,
+        9,
+        148,
+        198,
+        90,
+        155,
+        28,
+        168
+      ],
+      "accounts": [
+        {
+          "name": "lot"
+        },
+        {
+          "name": "payout"
+        },
+        {
+          "name": "payout_token",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "payout"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "curve.quote_mint",
+                "account": "Curve"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "curve",
+          "accounts": [
+            {
+              "name": "pool",
+              "writable": true
+            },
+            {
+              "name": "config"
+            },
+            {
+              "name": "quote_mint"
+            },
+            {
+              "name": "quote_vault",
+              "writable": true
+            },
+            {
+              "name": "pool_authority"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dbc_program",
+              "address": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN"
+            },
+            {
+              "name": "token_program",
+              "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            }
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_lot",
+      "docs": [
+        "Creator: store the commitments and start the clock on the preview draw."
+      ],
+      "discriminator": [
+        127,
+        218,
+        254,
+        227,
+        228,
+        250,
+        69,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "signer": true
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "lot",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  111,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "creator"
+              },
+              {
+                "kind": "arg",
+                "path": "args.lot_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "CreateLotArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "declare_default",
+      "docs": [
+        "Anyone: the creator ran out of time, so the money goes to the refund vault."
+      ],
+      "discriminator": [
+        111,
+        69,
+        178,
+        74,
+        121,
+        205,
+        118,
+        251
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "lot",
+          "writable": true
+        },
+        {
+          "name": "refund_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  102,
+                  117,
+                  110,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lot"
+              }
+            ]
+          }
+        },
+        {
+          "name": "refund_mint",
+          "docs": [
+            "The quote mint again. Anchor can only create the vault from a field of this struct."
+          ]
+        },
+        {
+          "name": "curve",
+          "accounts": [
+            {
+              "name": "pool",
+              "writable": true
+            },
+            {
+              "name": "config"
+            },
+            {
+              "name": "quote_mint"
+            },
+            {
+              "name": "quote_vault",
+              "writable": true
+            },
+            {
+              "name": "pool_authority"
+            },
+            {
+              "name": "event_authority"
+            },
+            {
+              "name": "dbc_program",
+              "address": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN"
+            },
+            {
+              "name": "token_program",
+              "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+            }
+          ]
+        },
+        {
+          "name": "base",
+          "accounts": [
+            {
+              "name": "base_mint"
+            },
+            {
+              "name": "base_vault",
+              "writable": true
+            },
+            {
+              "name": "any_base_account",
+              "docs": [
+                "Any account for the lot token. The program asks for zero tokens, so nothing lands here."
+              ],
+              "writable": true
+            }
+          ]
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "draw_previews",
+      "docs": [
+        "Anyone: let the chain pick the previews, or void the lot if nobody asked in time."
+      ],
+      "discriminator": [
+        153,
+        188,
+        242,
+        150,
+        70,
+        207,
+        138,
+        21
+      ],
+      "accounts": [
+        {
+          "name": "lot",
+          "writable": true
+        },
+        {
+          "name": "slot_hashes",
+          "address": "SysvarS1otHashes111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_bidding",
+      "docs": [
+        "Creator: check the Meteora pool against the house terms and open bidding."
+      ],
+      "discriminator": [
+        89,
+        97,
+        154,
+        176,
+        213,
+        63,
+        102,
+        206
+      ],
+      "accounts": [
+        {
+          "name": "creator",
+          "signer": true,
+          "relations": [
+            "lot"
+          ]
+        },
+        {
+          "name": "lot",
+          "writable": true
+        },
+        {
+          "name": "pool",
+          "docs": [
+            "Anchor checks the owner (Meteora DBC) and the account type of both accounts."
+          ]
+        },
+        {
+          "name": "config"
+        },
+        {
+          "name": "quote_mint",
+          "docs": [
+            "`Account<Mint>` only accepts mints owned by the classic SPL Token program."
+          ]
+        },
+        {
+          "name": "house",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  117,
+                  115,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_preview",
+      "docs": [
+        "Anyone with the key: open one drawn piece."
+      ],
+      "discriminator": [
+        6,
+        164,
+        169,
+        123,
+        163,
+        103,
+        4,
+        13
+      ],
+      "accounts": [
+        {
+          "name": "lot",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u16"
+        },
+        {
+          "name": "piece_key",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "proof",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "publish_key",
+      "docs": [
+        "Anyone with the key: free the work."
+      ],
+      "discriminator": [
+        50,
+        175,
+        138,
+        60,
+        120,
+        215,
+        79,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "lot",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "master_key",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Lot",
+      "discriminator": [
+        2,
+        198,
+        93,
+        153,
+        205,
+        31,
+        101,
+        252
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "BiddingOpened",
+      "discriminator": [
+        128,
+        15,
+        89,
+        49,
+        247,
+        14,
+        72,
+        137
+      ]
+    },
+    {
+      "name": "CreatorPaid",
+      "discriminator": [
+        110,
+        132,
+        111,
+        208,
+        170,
+        45,
+        93,
+        98
+      ]
+    },
+    {
+      "name": "DefaultDeclared",
+      "discriminator": [
+        199,
+        201,
+        228,
+        63,
+        226,
+        39,
+        62,
+        52
+      ]
+    },
+    {
+      "name": "KeyPublished",
+      "discriminator": [
+        212,
+        193,
+        226,
+        125,
+        208,
+        70,
+        115,
+        191
+      ]
+    },
+    {
+      "name": "LotCreated",
+      "discriminator": [
+        52,
+        9,
+        70,
+        235,
+        197,
+        238,
+        10,
+        181
+      ]
+    },
+    {
+      "name": "LotVoided",
+      "discriminator": [
+        37,
+        76,
+        122,
+        101,
+        2,
+        158,
+        75,
+        202
+      ]
+    },
+    {
+      "name": "PreviewOpened",
+      "discriminator": [
+        100,
+        126,
+        121,
+        14,
+        159,
+        137,
+        117,
+        215
+      ]
+    },
+    {
+      "name": "PreviewsDrawn",
+      "discriminator": [
+        188,
+        168,
+        182,
+        54,
+        194,
+        15,
+        237,
+        21
+      ]
+    },
+    {
+      "name": "RefundPaid",
+      "discriminator": [
+        191,
+        158,
+        89,
+        168,
+        130,
+        235,
+        207,
+        139
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 7000,
+      "name": "BadPieceCount",
+      "msg": "A lot has 64 to 512 pieces"
+    },
+    {
+      "code": 7001,
+      "name": "BadPieceSize",
+      "msg": "Pieces are 1, 4, 16 or 64 KiB"
+    },
+    {
+      "code": 7002,
+      "name": "BadGrace",
+      "msg": "The grace period is 1 hour to 30 days"
+    },
+    {
+      "code": 7003,
+      "name": "BadReserve",
+      "msg": "The reserve cannot be zero"
+    },
+    {
+      "code": 7004,
+      "name": "BadRaise",
+      "msg": "The raise is 1 to 99 percent of the reserve"
+    },
+    {
+      "code": 7005,
+      "name": "NotWaitingForDraw",
+      "msg": "This lot is not waiting for a draw"
+    },
+    {
+      "code": 7006,
+      "name": "DrawTooEarly",
+      "msg": "The slot that decides the draw has not passed yet"
+    },
+    {
+      "code": 7007,
+      "name": "NotDrawn",
+      "msg": "The previews have not been drawn"
+    },
+    {
+      "code": 7008,
+      "name": "PieceNotDrawn",
+      "msg": "That piece was not drawn"
+    },
+    {
+      "code": 7009,
+      "name": "PreviewAlreadyOpen",
+      "msg": "That preview is already open"
+    },
+    {
+      "code": 7010,
+      "name": "WrongPieceKey",
+      "msg": "The key does not match the committed key root"
+    },
+    {
+      "code": 7011,
+      "name": "PreviewsMissing",
+      "msg": "All ten previews must be open before bidding starts"
+    },
+    {
+      "code": 7012,
+      "name": "PoolNotOwnedByLot",
+      "msg": "The pool does not belong to this lot"
+    },
+    {
+      "code": 7013,
+      "name": "PoolConfigMismatch",
+      "msg": "The pool uses a different config"
+    },
+    {
+      "code": 7014,
+      "name": "PoolAlreadyTraded",
+      "msg": "Somebody already traded in this pool"
+    },
+    {
+      "code": 7015,
+      "name": "WrongQuoteMint",
+      "msg": "The quote token does not match"
+    },
+    {
+      "code": 7016,
+      "name": "TermsFeeClaimer",
+      "msg": "House terms: fees must be claimable only by the House"
+    },
+    {
+      "code": 7017,
+      "name": "TermsLeftoverReceiver",
+      "msg": "House terms: leftover tokens must go to the House"
+    },
+    {
+      "code": 7018,
+      "name": "TermsBidFee",
+      "msg": "House terms: the bid fee is a flat 1 percent"
+    },
+    {
+      "code": 7019,
+      "name": "TermsDynamicFee",
+      "msg": "House terms: no dynamic fee"
+    },
+    {
+      "code": 7020,
+      "name": "TermsLiquidityVesting",
+      "msg": "House terms: no liquidity vesting"
+    },
+    {
+      "code": 7021,
+      "name": "TermsTransferFee",
+      "msg": "House terms: no token transfer fee"
+    },
+    {
+      "code": 7022,
+      "name": "TermsCollectFeeMode",
+      "msg": "House terms: fees are collected in the quote token"
+    },
+    {
+      "code": 7023,
+      "name": "TermsMigrationOption",
+      "msg": "House terms: the pool migrates to DAMM v2"
+    },
+    {
+      "code": 7024,
+      "name": "TermsTokenType",
+      "msg": "House terms: the lot token is a classic SPL token"
+    },
+    {
+      "code": 7025,
+      "name": "TermsLiquidity",
+      "msg": "House terms: all liquidity is the lot's, locked forever"
+    },
+    {
+      "code": 7026,
+      "name": "TermsMigrationFeeOption",
+      "msg": "House terms: customizable migration fee option"
+    },
+    {
+      "code": 7027,
+      "name": "TermsCreatorTradingFee",
+      "msg": "House terms: every trading fee belongs to the lot"
+    },
+    {
+      "code": 7028,
+      "name": "TermsTokenAuthority",
+      "msg": "House terms: the token's metadata is immutable"
+    },
+    {
+      "code": 7029,
+      "name": "TermsRaise",
+      "msg": "The raise percentage does not match the lot"
+    },
+    {
+      "code": 7030,
+      "name": "TermsCreatorRaiseShare",
+      "msg": "House terms: the whole raise belongs to the lot"
+    },
+    {
+      "code": 7031,
+      "name": "TermsReserve",
+      "msg": "The reserve does not match the lot"
+    },
+    {
+      "code": 7032,
+      "name": "TermsVesting",
+      "msg": "House terms: no token vesting"
+    },
+    {
+      "code": 7033,
+      "name": "TermsPoolFee",
+      "msg": "House terms: the pool fee after the sale is a flat 1 percent in the quote token"
+    },
+    {
+      "code": 7034,
+      "name": "TermsFirstSwap",
+      "msg": "House terms: no discount for the first bid"
+    },
+    {
+      "code": 7035,
+      "name": "TermsCreationFee",
+      "msg": "House terms: no pool creation fee"
+    },
+    {
+      "code": 7036,
+      "name": "TermsSteepCurve",
+      "msg": "House terms: the price may not double between the first bid and the last"
+    },
+    {
+      "code": 7037,
+      "name": "TermsSupply",
+      "msg": "House terms: the whole supply is either sold or pooled"
+    },
+    {
+      "code": 7038,
+      "name": "NotOpen",
+      "msg": "Bidding never opened on this lot"
+    },
+    {
+      "code": 7039,
+      "name": "KeyAlreadyPublished",
+      "msg": "The key is already public"
+    },
+    {
+      "code": 7040,
+      "name": "WrongMasterKey",
+      "msg": "That is not the key that was committed"
+    },
+    {
+      "code": 7041,
+      "name": "KeyNotPublished",
+      "msg": "No key, no money"
+    },
+    {
+      "code": 7042,
+      "name": "ReserveNotMet",
+      "msg": "The reserve has not been met"
+    },
+    {
+      "code": 7043,
+      "name": "GraceNotOver",
+      "msg": "The creator still has time to publish the key"
+    },
+    {
+      "code": 7044,
+      "name": "LotDefaulted",
+      "msg": "This lot went to refunds"
+    },
+    {
+      "code": 7045,
+      "name": "NotDefaulted",
+      "msg": "This lot is not paying refunds"
+    },
+    {
+      "code": 7046,
+      "name": "RefundTooSmall",
+      "msg": "Too few tokens to be worth a refund"
+    },
+    {
+      "code": 7047,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "BaseFeeConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "cliff_fee_numerator",
+            "type": "u64"
+          },
+          {
+            "name": "second_factor",
+            "type": "u64"
+          },
+          {
+            "name": "third_factor",
+            "type": "u64"
+          },
+          {
+            "name": "first_factor",
+            "type": "u16"
+          },
+          {
+            "name": "base_fee_mode",
+            "type": "u8"
+          },
+          {
+            "name": "padding_0",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "BiddingOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "reserve",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreateLotArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot_id",
+            "type": "u64"
+          },
+          {
+            "name": "payout",
+            "type": "pubkey"
+          },
+          {
+            "name": "manifest_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "key_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "cipher_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pieces",
+            "type": "u16"
+          },
+          {
+            "name": "piece_size",
+            "type": "u32"
+          },
+          {
+            "name": "reserve",
+            "type": "u64"
+          },
+          {
+            "name": "raise_percent",
+            "type": "u8"
+          },
+          {
+            "name": "grace_seconds",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CreatorPaid",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "source",
+            "type": {
+              "defined": {
+                "name": "Source"
+              }
+            }
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DefaultDeclared",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "refund_total",
+            "type": "u64"
+          },
+          {
+            "name": "refund_supply",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DynamicFeeConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "initialized",
+            "type": "u8"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "max_volatility_accumulator",
+            "type": "u32"
+          },
+          {
+            "name": "variable_fee_control",
+            "type": "u32"
+          },
+          {
+            "name": "bin_step",
+            "type": "u16"
+          },
+          {
+            "name": "filter_period",
+            "type": "u16"
+          },
+          {
+            "name": "decay_period",
+            "type": "u16"
+          },
+          {
+            "name": "reduction_factor",
+            "type": "u16"
+          },
+          {
+            "name": "padding2",
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          },
+          {
+            "name": "bin_step_u128",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KeyPublished",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "master_key",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityDistributionConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "sqrt_price",
+            "type": "u128"
+          },
+          {
+            "name": "liquidity",
+            "type": "u128"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LiquidityVestingInfo",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "is_initialized",
+            "type": "u8"
+          },
+          {
+            "name": "vesting_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "_padding",
+            "type": {
+              "array": [
+                "u8",
+                2
+              ]
+            }
+          },
+          {
+            "name": "bps_per_period",
+            "type": "u16"
+          },
+          {
+            "name": "number_of_periods",
+            "type": "u16"
+          },
+          {
+            "name": "frequency",
+            "type": "u32"
+          },
+          {
+            "name": "cliff_duration_from_migration_time",
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LockedVestingConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "amount_per_period",
+            "type": "u64"
+          },
+          {
+            "name": "cliff_duration_from_migration_time",
+            "type": "u64"
+          },
+          {
+            "name": "frequency",
+            "type": "u64"
+          },
+          {
+            "name": "number_of_period",
+            "type": "u64"
+          },
+          {
+            "name": "cliff_unlock_amount",
+            "type": "u64"
+          },
+          {
+            "name": "_padding",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lot",
+      "docs": [
+        "One work for sale. This address is also the creator of the Meteora pool, and no",
+        "instruction in this program can hand that role to anyone else."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout",
+            "docs": [
+              "Every payout goes to a token account of this wallet. Callers cannot choose it."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "lot_id",
+            "type": "u64"
+          },
+          {
+            "name": "manifest_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "key_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "cipher_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "pieces",
+            "type": "u16"
+          },
+          {
+            "name": "piece_size",
+            "type": "u32"
+          },
+          {
+            "name": "reserve",
+            "docs": [
+              "The bids, in the quote token's smallest unit, at which the hammer falls."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "raise_percent",
+            "docs": [
+              "The part of the reserve that is paid to the creator. The rest seeds the pool."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "grace_seconds",
+            "type": "u32"
+          },
+          {
+            "name": "commit_slot",
+            "type": "u64"
+          },
+          {
+            "name": "target_slot",
+            "type": "u64"
+          },
+          {
+            "name": "drawn",
+            "type": {
+              "array": [
+                "u16",
+                10
+              ]
+            }
+          },
+          {
+            "name": "opened",
+            "docs": [
+              "Bit `n` is set once the key of `drawn[n]` is public."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "preview_keys",
+            "type": {
+              "array": [
+                {
+                  "array": [
+                    "u8",
+                    32
+                  ]
+                },
+                10
+              ]
+            }
+          },
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "base_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "Status"
+              }
+            }
+          },
+          {
+            "name": "key_published",
+            "type": "bool"
+          },
+          {
+            "name": "master_key",
+            "docs": [
+              "All zero until `key_published`."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "refund_total",
+            "type": "u64"
+          },
+          {
+            "name": "refund_supply",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LotCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "target_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LotVoided",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "quote_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "fee_claimer",
+            "type": "pubkey"
+          },
+          {
+            "name": "leftover_receiver",
+            "type": "pubkey"
+          },
+          {
+            "name": "pool_fees",
+            "type": {
+              "defined": {
+                "name": "PoolFeesConfig"
+              }
+            }
+          },
+          {
+            "name": "partner_liquidity_vesting_info",
+            "type": {
+              "defined": {
+                "name": "LiquidityVestingInfo"
+              }
+            }
+          },
+          {
+            "name": "creator_liquidity_vesting_info",
+            "type": {
+              "defined": {
+                "name": "LiquidityVestingInfo"
+              }
+            }
+          },
+          {
+            "name": "transfer_fee_basis_points",
+            "type": "u16"
+          },
+          {
+            "name": "transfer_fee_withheld_authority",
+            "type": "u8"
+          },
+          {
+            "name": "migrated_transfer_fee_authority_option",
+            "type": "u8"
+          },
+          {
+            "name": "transfer_fee_flag",
+            "type": "u8"
+          },
+          {
+            "name": "padding_0",
+            "type": {
+              "array": [
+                "u8",
+                9
+              ]
+            }
+          },
+          {
+            "name": "padding_1",
+            "type": "u16"
+          },
+          {
+            "name": "collect_fee_mode",
+            "type": "u8"
+          },
+          {
+            "name": "migration_option",
+            "type": "u8"
+          },
+          {
+            "name": "activation_type",
+            "type": "u8"
+          },
+          {
+            "name": "token_decimal",
+            "type": "u8"
+          },
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "token_type",
+            "type": "u8"
+          },
+          {
+            "name": "quote_token_flag",
+            "type": "u8"
+          },
+          {
+            "name": "partner_permanent_locked_liquidity_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "partner_liquidity_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "creator_permanent_locked_liquidity_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "creator_liquidity_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "migration_fee_option",
+            "type": "u8"
+          },
+          {
+            "name": "fixed_token_supply_flag",
+            "type": "u8"
+          },
+          {
+            "name": "creator_trading_fee_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "token_update_authority",
+            "type": "u8"
+          },
+          {
+            "name": "migration_fee_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "creator_migration_fee_percentage",
+            "type": "u8"
+          },
+          {
+            "name": "padding_2",
+            "type": {
+              "array": [
+                "u8",
+                7
+              ]
+            }
+          },
+          {
+            "name": "swap_base_amount",
+            "type": "u64"
+          },
+          {
+            "name": "migration_quote_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "migration_base_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "migration_sqrt_price",
+            "type": "u128"
+          },
+          {
+            "name": "locked_vesting_config",
+            "type": {
+              "defined": {
+                "name": "LockedVestingConfig"
+              }
+            }
+          },
+          {
+            "name": "pre_migration_token_supply",
+            "type": "u64"
+          },
+          {
+            "name": "post_migration_token_supply",
+            "type": "u64"
+          },
+          {
+            "name": "migrated_collect_fee_mode",
+            "type": "u8"
+          },
+          {
+            "name": "migrated_dynamic_fee",
+            "type": "u8"
+          },
+          {
+            "name": "migrated_pool_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "migrated_pool_base_fee_mode",
+            "type": "u8"
+          },
+          {
+            "name": "enable_first_swap_with_min_fee",
+            "type": "u8"
+          },
+          {
+            "name": "migrated_compounding_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "pool_creation_fee",
+            "type": "u64"
+          },
+          {
+            "name": "migrated_pool_base_fee_bytes",
+            "type": {
+              "array": [
+                "u8",
+                16
+              ]
+            }
+          },
+          {
+            "name": "sqrt_start_price",
+            "type": "u128"
+          },
+          {
+            "name": "curve",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "LiquidityDistributionConfig"
+                  }
+                },
+                20
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolFeesConfig",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "base_fee",
+            "type": {
+              "defined": {
+                "name": "BaseFeeConfig"
+              }
+            }
+          },
+          {
+            "name": "dynamic_fee",
+            "type": {
+              "defined": {
+                "name": "DynamicFeeConfig"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolMetrics",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "total_protocol_base_fee",
+            "type": "u64"
+          },
+          {
+            "name": "total_protocol_quote_fee",
+            "type": "u64"
+          },
+          {
+            "name": "total_trading_base_fee",
+            "type": "u64"
+          },
+          {
+            "name": "total_trading_quote_fee",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolState",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "volatility_tracker",
+            "type": {
+              "defined": {
+                "name": "VolatilityTracker"
+              }
+            }
+          },
+          {
+            "name": "config",
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "type": "pubkey"
+          },
+          {
+            "name": "base_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "base_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "quote_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "base_reserve",
+            "type": "u64"
+          },
+          {
+            "name": "quote_reserve",
+            "type": "u64"
+          },
+          {
+            "name": "protocol_base_fee",
+            "type": "u64"
+          },
+          {
+            "name": "protocol_quote_fee",
+            "type": "u64"
+          },
+          {
+            "name": "partner_base_fee",
+            "type": "u64"
+          },
+          {
+            "name": "partner_quote_fee",
+            "type": "u64"
+          },
+          {
+            "name": "sqrt_price",
+            "type": "u128"
+          },
+          {
+            "name": "activation_point",
+            "type": "u64"
+          },
+          {
+            "name": "pool_type",
+            "type": "u8"
+          },
+          {
+            "name": "is_migrated",
+            "type": "u8"
+          },
+          {
+            "name": "is_partner_withdraw_surplus",
+            "type": "u8"
+          },
+          {
+            "name": "is_protocol_withdraw_surplus",
+            "type": "u8"
+          },
+          {
+            "name": "migration_progress",
+            "type": "u8"
+          },
+          {
+            "name": "is_withdraw_leftover",
+            "type": "u8"
+          },
+          {
+            "name": "is_creator_withdraw_surplus",
+            "type": "u8"
+          },
+          {
+            "name": "migration_fee_withdraw_status",
+            "type": "u8"
+          },
+          {
+            "name": "metrics",
+            "type": {
+              "defined": {
+                "name": "PoolMetrics"
+              }
+            }
+          },
+          {
+            "name": "finish_curve_timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "creator_base_fee",
+            "type": "u64"
+          },
+          {
+            "name": "creator_quote_fee",
+            "type": "u64"
+          },
+          {
+            "name": "legacy_creation_fee_bits",
+            "type": "u8"
+          },
+          {
+            "name": "creation_fee_bits",
+            "type": "u8"
+          },
+          {
+            "name": "has_swap",
+            "type": "u8"
+          },
+          {
+            "name": "_padding_0",
+            "type": {
+              "array": [
+                "u8",
+                5
+              ]
+            }
+          },
+          {
+            "name": "protocol_liquidity_migration_fee_bps",
+            "type": "u16"
+          },
+          {
+            "name": "_padding_1",
+            "type": {
+              "array": [
+                "u8",
+                6
+              ]
+            }
+          },
+          {
+            "name": "protocol_migration_base_fee_amount",
+            "type": "u64"
+          },
+          {
+            "name": "protocol_migration_quote_fee_amount",
+            "type": "u64"
+          },
+          {
+            "name": "_padding_2",
+            "type": {
+              "array": [
+                "u64",
+                3
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PreviewOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PreviewsDrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "drawn",
+            "type": {
+              "array": [
+                "u16",
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "RefundPaid",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lot",
+            "type": "pubkey"
+          },
+          {
+            "name": "holder",
+            "type": "pubkey"
+          },
+          {
+            "name": "burned",
+            "type": "u64"
+          },
+          {
+            "name": "refund",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Source",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Raise"
+          },
+          {
+            "name": "BidFees"
+          },
+          {
+            "name": "PoolFees"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Status",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Committed"
+          },
+          {
+            "name": "Drawn"
+          },
+          {
+            "name": "Void"
+          },
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Defaulted"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VirtualPool",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool_state",
+            "type": {
+              "defined": {
+                "name": "PoolState"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VolatilityTracker",
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "last_update_timestamp",
+            "type": "u64"
+          },
+          {
+            "name": "padding",
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          },
+          {
+            "name": "sqrt_price_reference",
+            "type": "u128"
+          },
+          {
+            "name": "volatility_accumulator",
+            "type": "u128"
+          },
+          {
+            "name": "volatility_reference",
+            "type": "u128"
+          }
+        ]
+      }
+    }
+  ]
+}

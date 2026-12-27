@@ -1,0 +1,16 @@
+{
+  "name": "@sold-to-everyone/verifier",
+  "version": "0.1.0",
+  "description": "Checks a lot from chain data and storage alone",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "s2e-verify": "./dist/cli.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist", "src"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": {
+    "@sold-to-everyone/client": "workspace:*",
+    "@sold-to-everyone/sealer": "workspace:*"
+  },
+  "peerDependencies": { "@solana/kit": "^8.6.0" }
+}

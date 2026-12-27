@@ -1,0 +1,10 @@
+{
+    "extends": "../tsconfig.base.json",
+    "compilerOptions": { "noEmit": true, "types": ["node"], "paths": {
+        "@sold-to-everyone/sealer/node": ["../packages/sealer/src/node.ts"],
+        "@sold-to-everyone/sealer": ["../packages/sealer/src/index.ts"],
+        "@sold-to-everyone/client": ["../packages/client/src/index.ts"],
+        "@sold-to-everyone/verifier": ["../packages/verifier/src/index.ts"]
+    } },
+    "include": ["**/*.ts"]
+}

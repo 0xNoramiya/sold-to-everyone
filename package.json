@@ -1,0 +1,32 @@
+{
+  "name": "sold-to-everyone",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "devDependencies": {
+    "@ardrive/turbo-sdk": "2.2.0",
+    "@codama/nodes-from-anchor": "1.5.7",
+    "@codama/renderers-js": "2.9.1",
+    "@meteora-ag/cp-amm-sdk": "2.0.1",
+    "@meteora-ag/dynamic-bonding-curve-sdk": "3.0.1",
+    "@noble/ciphers": "2.5.0",
+    "@noble/hashes": "2.5.1",
+    "@solana-program/compute-budget": "0.20.0",
+    "@solana-program/system": "0.16.0",
+    "@solana-program/token": "0.19.0",
+    "@solana/kit": "8.7.0",
+    "@sold-to-everyone/client": "workspace:*",
+    "@sold-to-everyone/sealer": "workspace:*",
+    "@sold-to-everyone/verifier": "workspace:*",
+    "@types/node": "22.20.8",
+    "codama": "1.11.1",
+    "litesvm": "1.6.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "generate": "pnpm --filter @sold-to-everyone/client run generate",
+    "test": "vitest run"
+  }
+}

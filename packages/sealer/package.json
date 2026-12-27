@@ -1,0 +1,28 @@
+{
+  "name": "@sold-to-everyone/sealer",
+  "version": "0.1.0",
+  "description": "Seal a finished work so the chain can sell it exactly once, to everyone",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "s2e-seal": "./dist/cli.js" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./node": { "types": "./dist/node.d.ts", "default": "./dist/node.js" },
+    "./turbo": { "types": "./dist/turbo.d.ts", "default": "./dist/turbo.js" }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@noble/ciphers": "2.5.0",
+    "@noble/hashes": "2.5.1"
+  },
+  "peerDependencies": {
+    "@ardrive/turbo-sdk": "2.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@ardrive/turbo-sdk": { "optional": true }
+  }
+}
