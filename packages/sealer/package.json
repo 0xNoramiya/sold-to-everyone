@@ -12,10 +12,6 @@
     "./node": {
       "types": "./dist/node.d.ts",
       "default": "./dist/node.js"
-    },
-    "./turbo": {
-      "types": "./dist/turbo.d.ts",
-      "default": "./dist/turbo.js"
     }
   },
   "files": [
@@ -29,13 +25,5 @@
   "dependencies": {
     "@noble/ciphers": "2.5.0",
     "@noble/hashes": "2.5.1"
-  },
-  "peerDependencies": {
-    "@ardrive/turbo-sdk": "2.2.0"
-  },
-  "peerDependenciesMeta": {
-    "@ardrive/turbo-sdk": {
-      "optional": true
-    }
   }
 }

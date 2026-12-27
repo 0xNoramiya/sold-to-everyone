@@ -169,7 +169,7 @@ export async function verifyLot({ rpc, lot: address, fetchUri = fetchHttp, manif
         try {
             const files = unpack(unseal(ciphers, lotBytes, key))
             const listed = files.length === manifest.files.length && files.every(({ path, data }, i) => manifest.files[i]!.path === path && manifest.files[i]!.size === data.length)
-            say('files', listed, 'The work is what was promised', listed ? `${files.length} files, ${manifest.streamBytes.toLocaleString('en')} bytes, all as listed.` : 'The files inside are not the ones in the manifest.')
+            say('files', listed, 'The work is what was promised', listed ? `${files.length} ${files.length === 1 ? 'file' : 'files'}, ${manifest.streamBytes.toLocaleString('en')} bytes, all as listed.` : 'The files inside are not the ones in the manifest.')
             report.files = files
         } catch (error) {
             say('files', false, 'The work is what was promised', `It does not decrypt: ${words(error)}`)

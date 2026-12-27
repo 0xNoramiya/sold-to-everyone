@@ -4,11 +4,17 @@
   "description": "Seal a work, sell it once to everyone, and check anybody else's lot",
   "license": "MIT",
   "type": "module",
-  "bin": { "s2e": "./dist/main.js" },
-  "files": ["dist", "src"],
-  "scripts": { "build": "tsc -p tsconfig.json" },
+  "bin": {
+    "s2e": "./dist/main.js"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
   "dependencies": {
-    "@ardrive/turbo-sdk": "2.2.0",
     "@sold-to-everyone/client": "workspace:*",
     "@sold-to-everyone/sealer": "workspace:*",
     "@sold-to-everyone/verifier": "workspace:*",

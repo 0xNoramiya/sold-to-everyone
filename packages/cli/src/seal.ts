@@ -5,10 +5,10 @@ import {
     DEFAULT_GRACE_SECONDS, houseTerms, lotAddress, openLot, RAISE_PERCENT, readLot, runWith, type LotView,
 } from '@sold-to-everyone/client'
 import {
-    bytesToHex, encodeManifest, equalBytes, hashManifest, hexToBytes, newMasterKey, pack, previewProof, seal, uploadPieces, type Bytes, type Manifest, type Storage,
+    bytesToHex, encodeManifest, equalBytes, hashManifest, hexToBytes, newMasterKey, pack, previewProof, seal, turboStorage, uploadPieces, uploadSigner, type Bytes, type Manifest, type Storage,
 } from '@sold-to-everyone/sealer'
 import { folderStorage, loadMasterKey, makeSliceable, readCommit, readFolder, saveMasterKey, type SourceFile } from '@sold-to-everyone/sealer/node'
-import { address, getAddressEncoder, getBase58Decoder, type Address } from '@solana/kit'
+import { address, getAddressEncoder, type Address, type KeyPairSigner } from '@solana/kit'
 import { ask, confirm, connect, loadWallet, need, optional, units, Usage, type Values } from './options.js'
 
 /** Everything `open` needs. It holds no secrets, so it can sit next to the work. */
@@ -35,12 +35,10 @@ type Plan = {
 
 const PLAN = 'plan.json'
 
-async function storageFor(kind: string, folder: string, walletPath: string): Promise<Storage> {
+async function storageFor(kind: string, folder: string, creator: KeyPairSigner): Promise<Storage> {
     if (kind === 'folder') return folderStorage(join(folder, 'storage'))
     if (kind !== 'turbo-sandbox' && kind !== 'turbo-permanent') throw new Usage(`Unknown storage: ${kind}`)
-    const { turboStorage } = await import('@sold-to-everyone/sealer/turbo')
-    const secret = Uint8Array.from(JSON.parse(readFileSync(walletPath, 'utf8')) as number[])
-    return turboStorage({ solanaSecretKeyBase58: getBase58Decoder().decode(secret), network: kind === 'turbo-sandbox' ? 'sandbox' : 'permanent' })
+    return turboStorage({ signer: await uploadSigner(creator.keyPair), network: kind === 'turbo-sandbox' ? 'sandbox' : 'permanent' })
 }
 
 function readWork(values: Values): { files: SourceFile[]; facts: Record<string, string> } {
@@ -86,14 +84,14 @@ export async function sealCommand(values: Values): Promise<void> {
     const { stream, entries } = pack(files)
     const masterKey = newMasterKey()
     const sealed = seal(stream, new Uint8Array(getAddressEncoder().encode(lot)), masterKey)
-    console.log(`Packed ${entries.length} files into ${sealed.pieces} pieces of ${sealed.pieceSize / 1024} KiB.`)
+    console.log(`Packed ${entries.length} ${entries.length === 1 ? 'file' : 'files'} into ${sealed.pieces} pieces of ${sealed.pieceSize / 1024} KiB.`)
 
     const keyFile = resolve(optional(values, 'key-file') ?? join(homedir(), '.sold-to-everyone', `${lot}.key.json`))
     saveMasterKey(keyFile, lot, masterKey)
     await confirmBackup(keyFile, masterKey, values)
 
     mkdirSync(out, { recursive: true })
-    const storage = await storageFor(optional(values, 'storage') ?? 'folder', out, walletPath)
+    const storage = await storageFor(optional(values, 'storage') ?? 'folder', out, creator)
     console.log(`Storing the locked pieces in: ${storage.name}`)
     if (storage.name.includes('permanent')) await confirm('This upload is public and can never be deleted.', values)
     const parts = await uploadPieces(storage, sealed.ciphers, (done, total) => console.log(`  part ${done} of ${total}`))

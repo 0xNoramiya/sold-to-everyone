@@ -68,9 +68,6 @@ importers:
 
   packages/cli:
     dependencies:
-      '@ardrive/turbo-sdk':
-        specifier: 2.2.0
-        version: 2.2.0(bufferutil@4.3.0)(debug@4.4.3)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.2.0)
       '@solana/kit':
         specifier: ^8.6.0
         version: 8.7.0(bufferutil@4.3.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.2.0)
@@ -107,9 +104,6 @@ importers:
 
   packages/sealer:
     dependencies:
-      '@ardrive/turbo-sdk':
-        specifier: 2.2.0
-        version: 2.2.0(bufferutil@4.3.0)(debug@4.4.3)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@7.1.2)(utf-8-validate@6.2.0)
       '@noble/ciphers':
         specifier: 2.5.0
         version: 2.5.0
