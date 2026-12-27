@@ -37,10 +37,10 @@ Costs per step are measured in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
 
 | What | Value |
 | --- | --- |
-| Hash of the verifiable build | `9c834b145dd0c5811f3fcfa9445ba05b05dd2f628e9bf02c7bcbfbae120a6653` |
+| Hash of the verifiable build | `e3a95130f7370c8b5eeaef90766efde562a425b4fe6bb082226ee8c5ac6d4df9` |
 | Size | 386,088 bytes |
 
-Anybody can build it again and get the same hash. It takes about ten minutes and needs Docker:
+Anybody can build it again and get the same hash. It takes about five minutes and needs Docker:
 
 ```sh
 cargo install solana-verify --locked --version 0.6.2
