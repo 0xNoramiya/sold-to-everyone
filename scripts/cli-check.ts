@@ -7,8 +7,8 @@ import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { generateKeyPairSigner } from '@solana/kit'
-import { send } from '@sold-to-everyone/client'
-import { connect, createTestMoney, giveTo, loadWallet, walletAt } from './lib.ts'
+import { createTestMoney, send } from '@sold-to-everyone/client'
+import { connect, giveTo, loadWallet, walletAt } from './lib.ts'
 
 const [bankPath, folder] = [process.argv[2], process.argv[3]]
 if (!bankPath || !folder) throw new Error('Usage: node scripts/cli-check.ts <funded keypair.json> <new folder>')

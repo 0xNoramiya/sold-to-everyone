@@ -16,12 +16,13 @@ import {
     DYNAMIC_BONDING_CURVE_ERROR__UNAUTHORIZED, DYNAMIC_BONDING_CURVE_PROGRAM_ID, getClaimCreatorTradingFeeInstruction, getWithdrawMigrationFeeInstruction,
 } from '@meteora-ag/dynamic-bonding-curve-sdk'
 import * as s2e from '@sold-to-everyone/client'
+import { createTestMoney, TEST_MONEY_DECIMALS } from '@sold-to-everyone/client'
 import { bytesToHex, encodeManifest, hashManifest, hexToBytes, pack, newMasterKey, previewProof, seal, uploadPieces } from '@sold-to-everyone/sealer'
 import { folderStorage, loadMasterKey, readFolder, saveMasterKey } from '@sold-to-everyone/sealer/node'
 import { verifyLot } from '@sold-to-everyone/verifier'
 import { getCreateAssociatedTokenIdempotentInstruction, TOKEN_PROGRAM_ADDRESS } from '@solana-program/token'
 import { getAddressEncoder, type Address, type Instruction, type KeyPairSigner, type Signature } from '@solana/kit'
-import { connect, createTestMoney, giveTo, loadWallet, TEST_MONEY_DECIMALS, walletAt } from './lib.ts'
+import { connect, giveTo, loadWallet, walletAt } from './lib.ts'
 
 const { values } = parseArgs({
     options: {
