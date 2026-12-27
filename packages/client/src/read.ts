@@ -1,5 +1,5 @@
 /** Everything the site and the tools need to know about a lot, read from the chain. */
-import { getPositionDecoder, POSITION_DISCRIMINATOR } from '@meteora-ag/cp-amm-sdk'
+import { derivePositionNftAccount, getPositionDecoder, POSITION_DISCRIMINATOR } from '@meteora-ag/cp-amm-sdk'
 import {
     getPoolConfigDecoder,
     getVirtualPoolDecoder,
@@ -138,13 +138,12 @@ export async function findPosition(rpc: Chain, lotAddress: Address, lot: Pick<Op
         address: pubkey,
         ...getPositionDecoder().decode(Uint8Array.from(atob(account.data[0]), (c) => c.charCodeAt(0))),
     }))
-    // Anyone can add a position of their own. The lot's is the one with liquidity locked for good.
-    for (const position of positions.sort((a, b) => (a.permanentLockedLiquidity < b.permanentLockedLiquidity ? 1 : -1))) {
-        const { value } = await rpc.getTokenLargestAccounts(position.nftMint, { commitment: 'confirmed' }).send()
-        const [holder] = value[0] ? await readAccounts(rpc, [value[0].address], 'confirmed') : []
-        if (holder && getAddressDecoder().decode(holder.data.subarray(32, 64)) === lotAddress) return position
-    }
-    return null
+    // Anyone can add a position of their own. The lot's has liquidity locked for good, so look at the largest first.
+    const largest = positions.sort((a, b) => (a.permanentLockedLiquidity < b.permanentLockedLiquidity ? 1 : -1)).slice(0, 100)
+    if (!largest.length) return null
+    // Whoever owns the position's token owns the position. Meteora keeps that token at a known address.
+    const holders = await readAccounts(rpc, await Promise.all(largest.map(({ nftMint }) => derivePositionNftAccount(nftMint))), 'confirmed')
+    return largest.find((_, i) => holders[i] && getAddressDecoder().decode(holders[i].data.subarray(32, 64)) === lotAddress) ?? null
 }
 
 export type ProgramStatus = { deployedSlot: bigint; upgradeAuthority: Address | null }

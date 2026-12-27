@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline/promises'
-import { clusterOf, type Cluster } from '@sold-to-everyone/client'
-import { address, createKeyPairSignerFromBytes, createSolanaRpc, type Address, type KeyPairSigner, type Rpc, type SolanaRpcApi } from '@solana/kit'
+import { clusterOf, rpcAt, type Cluster } from '@sold-to-everyone/client'
+import { address, createKeyPairSignerFromBytes, type Address, type KeyPairSigner, type Rpc, type SolanaRpcApi } from '@solana/kit'
 
 export type Values = Record<string, string | boolean | undefined>
 
@@ -24,7 +24,7 @@ export function connect(values: Values): { cluster: Cluster; rpc: Rpc<SolanaRpcA
         rpcUrl: optional(values, 'rpc') ?? process.env.S2E_RPC,
         allowMainnet: values['i-understand-mainnet-is-not-audited'] === true,
     })
-    return { cluster, rpc: createSolanaRpc(cluster.rpcUrl) as Rpc<SolanaRpcApi> }
+    return { cluster, rpc: rpcAt(cluster.rpcUrl) }
 }
 
 export async function loadWallet(path: string): Promise<KeyPairSigner> {

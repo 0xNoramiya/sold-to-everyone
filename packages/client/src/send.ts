@@ -77,19 +77,20 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 export async function deliver(rpc: Rpc<SolanaRpcApi>, transaction: Built, commitment: 'confirmed' | 'finalized' = 'finalized'): Promise<Signature> {
     const wire = getBase64EncodedWireTransaction(transaction)
     const signature = getSignatureFromTransaction(transaction)
+    const look = async () => (await rpc.getSignatureStatuses([signature]).send()).value[0] ?? null
+    let status: Awaited<ReturnType<typeof look>> = null
     for (let round = 0; ; round++) {
-        if (round % 5 === 0) await rpc.sendTransaction(wire, { encoding: 'base64', skipPreflight: true, maxRetries: 0n }).send()
-        await pause(400)
-        const { value } = await rpc.getSignatureStatuses([signature]).send()
-        const status = value[0]
+        if (!status && round % 2 === 0) await rpc.sendTransaction(wire, { encoding: 'base64', skipPreflight: true, maxRetries: 0n }).send()
+        // Quick at first, because most land within a second. Then slower, because public RPCs count.
+        await pause(round < 2 ? 400 : 1_200)
+        status = await look()
+        if (!status && round % 4 === 3 && (await rpc.getBlockHeight({ commitment: 'confirmed' }).send()) > transaction.lastValidBlockHeight) {
+            // It may have landed between the two questions. Now that its time is over, the answer is final.
+            status = await look()
+            if (!status) throw new Error('The network did not pick this up in time. Nothing was spent. Try again.')
+        }
         if (status?.err) throw new Refused(errorCode(status.err), [], signature)
         if (status?.confirmationStatus === 'finalized' || (commitment === 'confirmed' && status?.confirmationStatus === 'confirmed')) return signature
-        if (!status && round % 5 === 4) {
-            const height = await rpc.getBlockHeight({ commitment: 'confirmed' }).send()
-            if (height > transaction.lastValidBlockHeight) {
-                throw new Error('The network did not pick this up in time. Nothing was spent. Try again.')
-            }
-        }
     }
 }
 

@@ -1,11 +1,11 @@
 /** Shared by the scripts. Run them with Node 22.18 or newer, after `pnpm build`. */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { clusterOf, tokenAccount, type Cluster } from '@sold-to-everyone/client'
+import { clusterOf, rpcAt, tokenAccount, type Cluster } from '@sold-to-everyone/client'
 import { getTransferSolInstruction } from '@solana-program/system'
 import { getCreateAssociatedTokenIdempotentInstruction, getMintToInstruction } from '@solana-program/token'
 import {
-    createKeyPairSignerFromBytes, createSolanaRpc, type Address, type Instruction, type KeyPairSigner, type Rpc, type SolanaRpcApi,
+    createKeyPairSignerFromBytes, type Address, type Instruction, type KeyPairSigner, type Rpc, type SolanaRpcApi,
 } from '@solana/kit'
 import { webcrypto } from 'node:crypto'
 
@@ -14,7 +14,7 @@ export type Chain = Rpc<SolanaRpcApi>
 export function connect(name: string): { cluster: Cluster; rpc: Chain } {
     if (name === 'mainnet') throw new Error('These scripts hand out test money. They never run on mainnet.')
     const cluster = clusterOf(name, { rpcUrl: process.env.S2E_RPC })
-    return { cluster, rpc: createSolanaRpc(cluster.rpcUrl) as Chain }
+    return { cluster, rpc: rpcAt(cluster.rpcUrl) }
 }
 
 export const loadWallet = (path: string): Promise<KeyPairSigner> =>

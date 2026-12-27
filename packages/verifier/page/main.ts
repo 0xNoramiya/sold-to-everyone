@@ -1,4 +1,5 @@
-import { address, createSolanaRpc, isAddress, type Rpc, type SolanaRpcApi } from '@solana/kit'
+import { rpcAt } from '@sold-to-everyone/client'
+import { address, isAddress } from '@solana/kit'
 import { verifyLot, type Check } from '../src/index.js'
 
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
@@ -22,7 +23,7 @@ async function run(): Promise<void> {
         add(row, 'span', `${title}. ${detail}`)
     }
     try {
-        const report = await verifyLot({ rpc: createSolanaRpc(rpc.value) as Rpc<SolanaRpcApi>, lot: address(lot.value.trim()), onCheck: show })
+        const report = await verifyLot({ rpc: rpcAt(rpc.value), lot: address(lot.value.trim()), onCheck: show })
         add(out, 'h2', report.ok ? 'Everything that can be checked is right.' : 'Something is wrong with this lot.')
         for (const { path, data } of report.ok ? (report.files ?? []) : []) {
             const link = add(add(out, 'p'), 'a', `Save ${path} (${data.length.toLocaleString('en')} bytes)`)
