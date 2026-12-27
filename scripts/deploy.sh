@@ -12,7 +12,7 @@ rpc=$1 deployer=$2 program=$3
 
 # From a clean clone, so only what is committed counts. Docs do not change a program, so a build is
 # kept under the hash of everything that does.
-inputs=$(git rev-parse HEAD:programs HEAD:idls HEAD:Cargo.toml HEAD:Cargo.lock HEAD:rust-toolchain.toml | sha256sum | cut -c1-16)
+inputs=$(git rev-parse HEAD:programs HEAD:idls HEAD:Cargo.toml HEAD:Cargo.lock HEAD:rust-toolchain.toml | sha256sum | cut -c1-16)-v3
 build=${S2E_BUILDS:-$HOME/.cache/sold-to-everyone}/$inputs
 so=$build/target/deploy/sold_to_everyone.so
 if [ ! -f "$so" ]; then
@@ -21,6 +21,8 @@ if [ ! -f "$so" ]; then
     (cd "$build" && solana-verify build --arch v3 --library-name sold_to_everyone)
 fi
 built=$(solana-verify get-executable-hash "$so")
+# Byte 48 of the file is the bytecode version. The chain takes nothing older than 3.
+[ "$(od -An -tu1 -j48 -N1 "$so" | tr -d " ")" -ge 3 ] || { echo "Old bytecode. The chain would refuse it after all the rent is paid."; exit 1; }
 id=$(solana address -k "$program")
 echo "Commit  $(git rev-parse HEAD)"
 echo "Build   $build"
