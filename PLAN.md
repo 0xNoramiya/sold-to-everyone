@@ -27,8 +27,8 @@ No instruction hands the creator role to anyone else. The program has no admin k
 5. [x] Sealer command line tool.
 6. [x] Verifier: library, command line tool and a page that runs from a file.
 7. [x] Docs: format, security review, mainnet gaps, readme.
-8. [ ] Website: the room, lot page, practice lot, consign, verify, how it works.
-9. [ ] Browser tests on a local validator, on a phone-sized screen.
+8. [x] Website: the room, lot page, practice lot, consign, verify, how it works.
+9. [x] Browser tests on a local validator: phone, desktop, Firefox, and WebKit as an iPhone.
 10. [ ] Devnet: deploy, one sale, one default with refunds.
 11. [ ] Lot 001: secret scan, licence check, seal, open.
 12. [ ] Video and post drafts.

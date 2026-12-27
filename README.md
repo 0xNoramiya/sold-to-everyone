@@ -81,4 +81,4 @@ s2e verify <lot> --out ./my-copy
 
 `PLAN.md` says what is done and what is not. `LAUNCH.md` has the transactions. `MAINNET.md` lists what is missing before real money.
 
-MIT licence.
+MIT licence. Two files are Meteora's, see [NOTICE.md](NOTICE.md).
