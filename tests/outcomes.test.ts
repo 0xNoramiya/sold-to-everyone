@@ -36,7 +36,7 @@ async function finished(reserve: number) {
     return { chain, lot, bidders, sell, held, percent, terms: outcomesOf(lot.configState) }
 }
 
-test.each([3, 100])('reserve %i: what everyone gets back by selling at once after the hammer', async (reserve) => {
+test.each([1, 3, 100, 10_000])('reserve %i: what everyone gets back by selling at once after the hammer', async (reserve) => {
     const { lot, bidders, sell, held, percent, terms } = await finished(reserve)
     await lot.migrate(bidders[0]!)
     const before = await held()

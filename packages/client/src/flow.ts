@@ -60,6 +60,8 @@ export type OpenLotInput = {
     run: Run
     creator: TransactionSigner
     payer: TransactionSigner
+    /** Pays for the config, which needs no creator. With a wallet this saves the creator a question. */
+    helper?: TransactionSigner
     args: CreateLotInstructionDataArgs & { quoteMint: Address }
     /** Gives the key and proof for a drawn piece. The master key stays with the caller. */
     previewFor: (index: number) => actions.PreviewProof
@@ -109,7 +111,7 @@ export async function openLot(input: OpenLotInput): Promise<LotView> {
         let config = input.config
         if (!config) {
             const signer = await generateKeyPairSigner()
-            const instructions = await actions.createConfig(rpc, { config: signer, payer, quoteMint: args.quoteMint, terms: input.terms })
+            const instructions = await actions.createConfig(rpc, { config: signer, payer: input.helper ?? payer, quoteMint: args.quoteMint, terms: input.terms })
             await run({ name: 'create config', instructions, units: actions.COMPUTE.createConfig })
             config = signer.address
         }
