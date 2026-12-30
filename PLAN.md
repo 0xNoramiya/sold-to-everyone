@@ -30,7 +30,7 @@ No instruction hands the creator role to anyone else. The program has no admin k
 8. [x] Website: the room, lot page, practice lot, consign, verify, how it works.
 9. [x] Browser tests on a local validator: phone, desktop, Firefox, and WebKit as an iPhone.
 10. [x] Devnet: deploy, one sale, one default with refunds.
-11. [ ] Lot 001: secret scan, licence check and seal are done, at the commit that is live. It is not open. The owner wants to wait.
+11. [ ] Lot 001: secret scan, licence check and seal were done on 27 December 2026. The website has changed since, so it needs a new seal before it opens. The owner wants to wait.
 12. [x] Video and post drafts.
 
 ## Things that need a yes from the owner
@@ -43,6 +43,7 @@ Given on 27 December 2026:
 
 Still open:
 
+- Mainnet. Asked on 30 December 2026, and the answer was to stay on devnet.
 - Opening Lot 001. The answer on 27 December 2026 was to wait.
 - Revoking the upgrade authority. It cannot be undone. Asked on 27 December 2026, and the answer was to keep it for now.
 - Making the website's repo public after Lot 001 sells.
